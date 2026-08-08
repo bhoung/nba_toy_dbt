@@ -1,0 +1,8 @@
+nba_toy_dbt:
+  target: dev
+
+  outputs:
+    dev:
+      type: duckdb
+      path: data/nba.duckdb
+      threads: 4

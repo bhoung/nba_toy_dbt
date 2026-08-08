@@ -70,3 +70,13 @@ python --version
 dbt --version
 duckdb --version
 ```
+
+
+```bash
+mkdir -p models/{staging,intermediate,marts} ingestion seeds snapshots data
+```
+
+
+```
+dbt debug --profiles-dir .
+```

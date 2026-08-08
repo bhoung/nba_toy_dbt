@@ -3,3 +3,5 @@
 data/
 target/
 logs/
+.DS_Store
+.user.yml
