@@ -1,0 +1,2829 @@
+[0m16:16:28.875523 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107ae0ec0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109003250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1090034d0>]}
+
+
+============================== 16:16:28.883637 | b3f53d4a-6a12-4070-813a-0667a2f415a6 ==============================
+[0m16:16:28.883637 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:16:28.884502 [debug] [MainThread]: running dbt with arguments {'log_path': '/Users/brendan/nba_toy_dbt/logs', 'hints_enabled': 'True', 'target_path': 'None', 'quiet': 'False', 'introspect': 'True', 'empty': 'None', 'fail_fast': 'False', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'debug': 'False', 'log_format': 'default', 'printer_width': '80', 'no_print': 'None', 'warn_error': 'None', 'write_json': 'True', 'indirect_selection': 'eager', 'cache_selected_only': 'False', 'use_colors': 'True', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'profiles_dir': '.', 'static_parser': 'True', 'invocation_command': 'dbt debug --profiles-dir .'}
+[0m16:16:28.904134 [info ] [MainThread]: dbt version: 1.12.0
+[0m16:16:28.904634 [info ] [MainThread]: python version: 3.13.14
+[0m16:16:28.904944 [info ] [MainThread]: python path: /Users/brendan/nba_toy_dbt/.venv/bin/python
+[0m16:16:28.905243 [info ] [MainThread]: os info: macOS-14.2-arm64-arm-64bit-Mach-O
+[0m16:16:29.052561 [info ] [MainThread]: Using profiles dir at .
+[0m16:16:29.052895 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m16:16:29.053112 [info ] [MainThread]: Using dbt_project.yml file at /Users/brendan/nba_toy_dbt/dbt_project.yml
+[0m16:16:29.055200 [info ] [MainThread]: adapter type: duckdb
+[0m16:16:29.055420 [info ] [MainThread]: adapter version: 1.11.0
+[0m16:16:29.110565 [info ] [MainThread]: Configuration:
+[0m16:16:29.110883 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m16:16:29.111108 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m16:16:29.111317 [info ] [MainThread]: Required dependencies:
+[0m16:16:29.111562 [debug] [MainThread]: Executing "git --help"
+[0m16:16:29.130564 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   history    EXPERIMENTAL: Rewrite history\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m16:16:29.131224 [debug] [MainThread]: STDERR: "b''"
+[0m16:16:29.131466 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m16:16:29.131689 [info ] [MainThread]: Connection:
+[0m16:16:29.131917 [info ] [MainThread]:   database: nba
+[0m16:16:29.132115 [info ] [MainThread]:   schema: main
+[0m16:16:29.132314 [info ] [MainThread]:   path: data/nba.duckdb
+[0m16:16:29.132509 [info ] [MainThread]:   config_options: None
+[0m16:16:29.132701 [info ] [MainThread]:   extensions: None
+[0m16:16:29.132889 [info ] [MainThread]:   settings: {}
+[0m16:16:29.133071 [info ] [MainThread]:   external_root: .
+[0m16:16:29.133255 [info ] [MainThread]:   use_credential_provider: None
+[0m16:16:29.133443 [info ] [MainThread]:   attach: None
+[0m16:16:29.133625 [info ] [MainThread]:   filesystems: None
+[0m16:16:29.133812 [info ] [MainThread]:   remote: None
+[0m16:16:29.134003 [info ] [MainThread]:   plugins: None
+[0m16:16:29.134196 [info ] [MainThread]:   disable_transactions: False
+[0m16:16:29.134606 [info ] [MainThread]: Registered adapter: duckdb=1.11.0
+[0m16:16:29.570760 [debug] [MainThread]: Acquiring new duckdb connection 'debug'
+[0m16:16:29.598063 [debug] [MainThread]: Using duckdb connection "debug"
+[0m16:16:29.598379 [debug] [MainThread]: On debug: select 1 as id
+[0m16:16:29.598601 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:16:29.611186 [debug] [MainThread]: SQL status: OK in 0.013 seconds
+[0m16:16:29.611827 [debug] [MainThread]: On debug: Close
+[0m16:16:29.612252 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m16:16:29.612496 [info ] [MainThread]: [32mAll checks passed![0m
+[0m16:16:29.927436 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 2.3180323, "process_in_blocks": "0", "process_kernel_time": 0.236221, "process_mem_max_rss": "148111360", "process_out_blocks": "0", "process_user_time": 0.995095}
+[0m16:16:29.931739 [debug] [MainThread]: Command `dbt debug` succeeded at 16:16:29.930991 after 2.32 seconds
+[0m16:16:29.932885 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m16:16:29.933738 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1092b28b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10931a0f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109257df0>]}
+[0m16:16:29.937573 [debug] [MainThread]: Flushing usage events
+[0m16:16:32.659170 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:50:34.425315 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10405cec0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105427390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105427610>]}
+
+
+============================== 16:50:34.441052 | c6d5d6c1-dcf3-462b-a750-ed4a760730e3 ==============================
+[0m16:50:34.441052 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:50:34.442261 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'debug': 'False', 'write_json': 'True', 'invocation_command': 'dbt build --profiles-dir .', 'maximum_seed_size_mib': '1', 'empty': 'False', 'use_experimental_parser': 'False', 'hints_enabled': 'True', 'send_anonymous_usage_stats': 'True', 'target_path': 'None', 'static_parser': 'True', 'no_print': 'None', 'profiles_dir': '.', 'fail_fast': 'False', 'version_check': 'True', 'use_colors': 'True', 'log_path': '/Users/brendan/nba_toy_dbt/logs', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'introspect': 'True', 'indirect_selection': 'eager', 'printer_width': '80', 'log_format': 'default', 'cache_selected_only': 'False', 'quiet': 'False', 'warn_error': 'None', 'log_cache_events': 'False'}
+[0m16:50:34.758188 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'c6d5d6c1-dcf3-462b-a750-ed4a760730e3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104345220>]}
+[0m16:50:34.816326 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'c6d5d6c1-dcf3-462b-a750-ed4a760730e3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x102fa17b0>]}
+[0m16:50:34.819651 [info ] [MainThread]: Registered adapter: duckdb=1.11.0
+[0m16:50:34.893696 [debug] [MainThread]: checksum: b8b23b2efe2ddbaa5225146fe469011afb0eded34f55b26d4bc081732a02e4a8, vars: {}, profile: nba_toy_dbt, target: dev, version: 1.12.0
+[0m16:50:34.895184 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m16:50:34.896175 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'c6d5d6c1-dcf3-462b-a750-ed4a760730e3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105525250>]}
+[0m16:50:36.360461 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 2 unused configuration paths:
+- models.nba_toy_dbt.intermediate
+- models.nba_toy_dbt.marts
+[0m16:50:36.364738 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'c6d5d6c1-dcf3-462b-a750-ed4a760730e3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104a10500>]}
+[0m16:50:36.476117 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/brendan/nba_toy_dbt/target/manifest.json
+[0m16:50:36.479629 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/brendan/nba_toy_dbt/target/semantic_manifest.json
+[0m16:50:36.504542 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/brendan/nba_toy_dbt/target/osi_document.json
+[0m16:50:36.533327 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'c6d5d6c1-dcf3-462b-a750-ed4a760730e3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105a63e70>]}
+[0m16:50:36.534508 [info ] [MainThread]: Found 3 models, 22 data tests, 500 macros
+[0m16:50:36.537776 [info ] [MainThread]: 
+[0m16:50:36.538823 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:50:36.539730 [info ] [MainThread]: 
+[0m16:50:36.540850 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m16:50:36.545793 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_nba'
+[0m16:50:36.593708 [debug] [ThreadPool]: Using duckdb connection "list_nba"
+[0m16:50:36.594774 [debug] [ThreadPool]: On list_nba: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "connection_name": "list_nba"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"nba"'
+    
+  
+  
+[0m16:50:36.595700 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:50:36.617940 [debug] [ThreadPool]: SQL status: OK in 0.022 seconds
+[0m16:50:36.620625 [debug] [ThreadPool]: On list_nba: Close
+[0m16:50:36.621866 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_nba, now create_nba_main)
+[0m16:50:36.623134 [debug] [ThreadPool]: Creating schema "database: "nba"
+schema: "main"
+"
+[0m16:50:36.630224 [debug] [ThreadPool]: Using duckdb connection "create_nba_main"
+[0m16:50:36.631232 [debug] [ThreadPool]: On create_nba_main: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "connection_name": "create_nba_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='nba'
+        and type != 'duckdb'
+    
+  
+[0m16:50:36.632127 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m16:50:36.633967 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m16:50:36.636105 [debug] [ThreadPool]: Using duckdb connection "create_nba_main"
+[0m16:50:36.637000 [debug] [ThreadPool]: On create_nba_main: BEGIN
+[0m16:50:36.637964 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:50:36.638820 [debug] [ThreadPool]: Using duckdb connection "create_nba_main"
+[0m16:50:36.639676 [debug] [ThreadPool]: On create_nba_main: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "connection_name": "create_nba_main"} */
+
+    
+    
+        create schema if not exists "nba"."main"
+    
+[0m16:50:36.641061 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m16:50:36.642879 [debug] [ThreadPool]: On create_nba_main: COMMIT
+[0m16:50:36.643823 [debug] [ThreadPool]: Using duckdb connection "create_nba_main"
+[0m16:50:36.644726 [debug] [ThreadPool]: On create_nba_main: COMMIT
+[0m16:50:36.645783 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:50:36.646683 [debug] [ThreadPool]: On create_nba_main: Close
+[0m16:50:36.648423 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_nba_main, now list_nba_main)
+[0m16:50:36.653374 [debug] [ThreadPool]: Using duckdb connection "list_nba_main"
+[0m16:50:36.654423 [debug] [ThreadPool]: On list_nba_main: BEGIN
+[0m16:50:36.655329 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m16:50:36.656512 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m16:50:36.657393 [debug] [ThreadPool]: Using duckdb connection "list_nba_main"
+[0m16:50:36.658296 [debug] [ThreadPool]: On list_nba_main: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "connection_name": "list_nba_main"} */
+select
+      'nba' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'nba'
+  
+[0m16:50:36.663639 [debug] [ThreadPool]: SQL status: OK in 0.004 seconds
+[0m16:50:36.665844 [debug] [ThreadPool]: On list_nba_main: ROLLBACK
+[0m16:50:36.666847 [debug] [ThreadPool]: On list_nba_main: Close
+[0m16:50:36.667946 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'c6d5d6c1-dcf3-462b-a750-ed4a760730e3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1061e29c0>]}
+[0m16:50:36.669041 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:50:36.669946 [debug] [MainThread]: On master: BEGIN
+[0m16:50:36.670822 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:50:36.671826 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m16:50:36.672700 [debug] [MainThread]: On master: COMMIT
+[0m16:50:36.673566 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:50:36.674420 [debug] [MainThread]: On master: COMMIT
+[0m16:50:36.675391 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m16:50:36.676302 [debug] [MainThread]: On master: Close
+[0m16:50:36.680253 [debug] [Thread-1 (]: Began running node model.nba_toy_dbt.stg_nba__player_games
+[0m16:50:36.681297 [debug] [Thread-3 (]: Began running node model.nba_toy_dbt.stg_nba__team_games
+[0m16:50:36.682243 [debug] [Thread-2 (]: Began running node model.nba_toy_dbt.stg_nba__schedule_games
+[0m16:50:36.683328 [info ] [Thread-1 (]: 1 of 25 START sql view model main.stg_nba__player_games ........................ [RUN]
+[0m16:50:36.684471 [info ] [Thread-3 (]: 3 of 25 START sql view model main.stg_nba__team_games .......................... [RUN]
+[0m16:50:36.685512 [info ] [Thread-2 (]: 2 of 25 START sql view model main.stg_nba__schedule_games ...................... [RUN]
+[0m16:50:36.686540 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_nba_main, now model.nba_toy_dbt.stg_nba__player_games)
+[0m16:50:36.687574 [debug] [Thread-3 (]: Acquiring new duckdb connection 'model.nba_toy_dbt.stg_nba__team_games'
+[0m16:50:36.688574 [debug] [Thread-2 (]: Acquiring new duckdb connection 'model.nba_toy_dbt.stg_nba__schedule_games'
+[0m16:50:36.689500 [debug] [Thread-1 (]: Began compiling node model.nba_toy_dbt.stg_nba__player_games
+[0m16:50:36.690449 [debug] [Thread-3 (]: Began compiling node model.nba_toy_dbt.stg_nba__team_games
+[0m16:50:36.691425 [debug] [Thread-2 (]: Began compiling node model.nba_toy_dbt.stg_nba__schedule_games
+[0m16:50:36.696915 [debug] [Thread-1 (]: Writing injected SQL for node "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:50:36.700717 [debug] [Thread-3 (]: Writing injected SQL for node "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:50:36.702198 [debug] [Thread-2 (]: Writing injected SQL for node "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:50:36.703753 [debug] [Thread-1 (]: Began executing node model.nba_toy_dbt.stg_nba__player_games
+[0m16:50:36.704709 [debug] [Thread-3 (]: Began executing node model.nba_toy_dbt.stg_nba__team_games
+[0m16:50:36.711968 [debug] [Thread-2 (]: Began executing node model.nba_toy_dbt.stg_nba__schedule_games
+[0m16:50:36.748827 [debug] [Thread-2 (]: Writing runtime sql for node "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:50:36.745199 [debug] [Thread-1 (]: Writing runtime sql for node "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:50:36.750875 [debug] [Thread-3 (]: Writing runtime sql for node "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:50:36.752634 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:50:36.753670 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:50:36.754685 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:50:36.755636 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: BEGIN
+[0m16:50:36.756616 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: BEGIN
+[0m16:50:36.757558 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: BEGIN
+[0m16:50:36.758500 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:50:36.759479 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m16:50:36.760407 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:50:36.761665 [debug] [Thread-2 (]: SQL status: OK in 0.003 seconds
+[0m16:50:36.762598 [debug] [Thread-3 (]: SQL status: OK in 0.003 seconds
+[0m16:50:36.763521 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:50:36.764491 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m16:50:36.765406 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:50:36.766467 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__schedule_games"} */
+
+  
+  create view "nba"."main"."stg_nba__schedule_games__dbt_tmp" as (
+    with source as (
+
+    select *
+    from read_json_auto('data/raw/scheduleLeagueV2_2025-04-24.json')
+
+),
+
+date_groups as (
+
+    select
+        meta,
+        leagueSchedule,
+        unnest(leagueSchedule.gameDates) as date_group
+    from source
+
+),
+
+games as (
+
+    select
+        meta,
+        leagueSchedule,
+        unnest(date_group.games) as game
+    from date_groups
+
+),
+
+flattened as (
+
+    select
+        trim(leagueSchedule.leagueId) as league_id,
+        trim(leagueSchedule.seasonYear) as season_year,
+        trim(game.gameId) as game_id,
+        trim(game.gameCode) as game_code,
+        game.gameSequence as game_sequence,
+        game.gameStatus as game_status,
+        trim(game.gameStatusText) as game_status_text,
+        cast(game.gameDateUTC as date) as game_date_utc,
+        game.gameDateTimeUTC as game_datetime_utc,
+        game.gameDateTimeEst as game_datetime_eastern_source,
+        trim(game.day) as day_name,
+        game.weekNumber as week_number,
+        nullif(trim(game.weekName), '') as week_name,
+        cast(lower(game.ifNecessary) as boolean) as is_if_necessary,
+        nullif(trim(game.seriesGameNumber), '') as series_game_number,
+        nullif(trim(game.gameLabel), '') as game_label,
+        nullif(trim(game.gameSubLabel), '') as game_sub_label,
+        nullif(trim(game.gameSubtype), '') as game_subtype,
+        nullif(trim(game.seriesText), '') as series_text,
+        nullif(trim(game.arenaName), '') as arena_name,
+        nullif(trim(game.arenaCity), '') as arena_city,
+        nullif(trim(game.arenaState), '') as arena_state,
+        nullif(trim(game.postponedStatus), '') as postponed_status,
+        game.isNeutral as is_neutral,
+        cast(game.homeTeam.teamId as varchar) as home_team_id,
+        trim(game.homeTeam.teamTricode) as home_team_abbreviation,
+        trim(game.homeTeam.teamName) as home_team_name,
+        trim(game.homeTeam.teamCity) as home_team_city,
+        game.homeTeam.score as home_team_score,
+        game.homeTeam.wins as home_team_wins,
+        game.homeTeam.losses as home_team_losses,
+        game.homeTeam.seed as home_team_seed,
+        cast(game.awayTeam.teamId as varchar) as away_team_id,
+        trim(game.awayTeam.teamTricode) as away_team_abbreviation,
+        trim(game.awayTeam.teamName) as away_team_name,
+        trim(game.awayTeam.teamCity) as away_team_city,
+        game.awayTeam.score as away_team_score,
+        game.awayTeam.wins as away_team_wins,
+        game.awayTeam.losses as away_team_losses,
+        game.awayTeam.seed as away_team_seed,
+        meta.time as source_extracted_at
+    from games
+
+)
+
+select * from flattened
+  );
+
+[0m16:50:36.767520 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:50:36.768542 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__team_games"} */
+
+  
+  create view "nba"."main"."stg_nba__team_games__dbt_tmp" as (
+    with source as (
+
+    select *
+    from read_csv_auto(
+        'data/raw/team_games_2425.csv',
+        header = true,
+        all_varchar = true
+    )
+
+),
+
+renamed as (
+
+    select
+        trim(SEASON_ID) as season_id,
+        trim(TEAM_ID) as team_id,
+        trim(TEAM_ABBREVIATION) as team_abbreviation,
+        trim(TEAM_NAME) as team_name,
+        trim(GAME_ID) as game_id,
+        cast(GAME_DATE as date) as game_date,
+        trim(MATCHUP) as matchup,
+        trim(WL) as game_result,
+        cast(MIN as integer) as minutes_played,
+        cast(PTS as integer) as points,
+        cast(FGM as integer) as field_goals_made,
+        cast(FGA as integer) as field_goals_attempted,
+        cast(FG_PCT as double) as field_goal_percentage,
+        cast(FG3M as integer) as three_pointers_made,
+        cast(FG3A as integer) as three_pointers_attempted,
+        cast(FG3_PCT as double) as three_point_percentage,
+        cast(FTM as integer) as free_throws_made,
+        cast(FTA as integer) as free_throws_attempted,
+        cast(FT_PCT as double) as free_throw_percentage,
+        cast(OREB as integer) as offensive_rebounds,
+        cast(DREB as integer) as defensive_rebounds,
+        cast(REB as integer) as rebounds,
+        cast(AST as integer) as assists,
+        cast(STL as integer) as steals,
+        cast(BLK as integer) as blocks,
+        cast(TOV as integer) as turnovers,
+        cast(PF as integer) as personal_fouls,
+        cast(PLUS_MINUS as double) as plus_minus
+    from source
+
+)
+
+select * from renamed
+  );
+
+[0m16:50:36.770158 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__player_games"} */
+
+  
+  create view "nba"."main"."stg_nba__player_games__dbt_tmp" as (
+    with source as (
+
+    select *
+    from read_csv_auto(
+        'data/raw/player_games_2425.csv',
+        header = true,
+        all_varchar = true
+    )
+
+),
+
+renamed as (
+
+    select
+        trim(SEASON_YEAR) as season_year,
+        trim(PLAYER_ID) as player_id,
+        trim(PLAYER_NAME) as player_name,
+        trim(TEAM_ID) as team_id,
+        trim(TEAM_ABBREVIATION) as team_abbreviation,
+        trim(TEAM_NAME) as team_name,
+        trim(GAME_ID) as game_id,
+        cast(GAME_DATE as date) as game_date,
+        trim(MATCHUP) as matchup,
+        trim(WL) as game_result,
+        cast(MIN as double) as minutes_played,
+        cast(split_part(MIN_SEC, ':', 1) as integer) * 60
+            + cast(split_part(MIN_SEC, ':', 2) as integer) as seconds_played,
+        cast(FGM as integer) as field_goals_made,
+        cast(FGA as integer) as field_goals_attempted,
+        cast(FG_PCT as double) as field_goal_percentage,
+        cast(FG3M as integer) as three_pointers_made,
+        cast(FG3A as integer) as three_pointers_attempted,
+        cast(FG3_PCT as double) as three_point_percentage,
+        cast(FTM as integer) as free_throws_made,
+        cast(FTA as integer) as free_throws_attempted,
+        cast(FT_PCT as double) as free_throw_percentage,
+        cast(OREB as integer) as offensive_rebounds,
+        cast(DREB as integer) as defensive_rebounds,
+        cast(REB as integer) as rebounds,
+        cast(AST as integer) as assists,
+        cast(TOV as integer) as turnovers,
+        cast(STL as integer) as steals,
+        cast(BLK as integer) as blocks,
+        cast(BLKA as integer) as blocked_attempts,
+        cast(PF as integer) as personal_fouls,
+        cast(PFD as integer) as personal_fouls_drawn,
+        cast(PTS as integer) as points,
+        cast(PLUS_MINUS as integer) as plus_minus,
+        cast(NBA_FANTASY_PTS as double) as nba_fantasy_points,
+        cast(DD2 as boolean) as is_double_double,
+        cast(TD3 as boolean) as is_triple_double,
+        cast(AVAILABLE_FLAG as boolean) as is_available
+    from source
+
+)
+
+select * from renamed
+  );
+
+[0m16:50:36.858528 [debug] [Thread-3 (]: SQL status: OK in 0.087 seconds
+[0m16:50:36.865789 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:50:36.867041 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__team_games"} */
+alter view "nba"."main"."stg_nba__team_games__dbt_tmp" rename to "stg_nba__team_games"
+[0m16:50:36.869582 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m16:50:36.902126 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: COMMIT
+[0m16:50:36.904472 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:50:36.906117 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: COMMIT
+[0m16:50:36.909426 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m16:50:36.921111 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:50:36.923778 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__team_games"} */
+
+      drop view if exists "nba"."main"."stg_nba__team_games__dbt_backup" cascade
+    
+[0m16:50:36.927014 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m16:50:36.932746 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: Close
+[0m16:50:36.936677 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c6d5d6c1-dcf3-462b-a750-ed4a760730e3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105f8ea50>]}
+[0m16:50:36.938584 [info ] [Thread-3 (]: 3 of 25 OK created sql view model main.stg_nba__team_games ..................... [[32mOK[0m in 0.25s]
+[0m16:50:36.941024 [debug] [Thread-3 (]: Finished running node model.nba_toy_dbt.stg_nba__team_games
+[0m16:50:36.943338 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a
+[0m16:50:36.946555 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.assert_team_games_balanced
+[0m16:50:36.948494 [info ] [Thread-4 (]: 4 of 25 START test accepted_values_stg_nba__team_games_game_result__W__L ....... [RUN]
+[0m16:50:36.950430 [info ] [Thread-3 (]: 5 of 25 START test assert_team_games_balanced .................................. [RUN]
+[0m16:50:36.952385 [debug] [Thread-2 (]: SQL status: OK in 0.183 seconds
+[0m16:50:36.954514 [debug] [Thread-4 (]: Acquiring new duckdb connection 'test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a'
+[0m16:50:36.956472 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.nba_toy_dbt.stg_nba__team_games, now test.nba_toy_dbt.assert_team_games_balanced)
+[0m16:50:36.962956 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:50:36.964914 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a
+[0m16:50:36.966716 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.assert_team_games_balanced
+[0m16:50:36.969762 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__schedule_games"} */
+alter view "nba"."main"."stg_nba__schedule_games__dbt_tmp" rename to "stg_nba__schedule_games"
+[0m16:50:36.987635 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_team_games_balanced"
+[0m16:50:36.993449 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"
+[0m16:50:36.997835 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m16:50:37.004680 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: COMMIT
+[0m16:50:37.007241 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:50:37.009939 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: COMMIT
+[0m16:50:37.012900 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.assert_team_games_balanced
+[0m16:50:37.015256 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a
+[0m16:50:37.030278 [debug] [Thread-2 (]: SQL status: OK in 0.018 seconds
+[0m16:50:37.062124 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:50:37.093588 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__schedule_games"} */
+
+      drop view if exists "nba"."main"."stg_nba__schedule_games__dbt_backup" cascade
+    
+[0m16:50:37.091626 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"
+[0m16:50:37.096090 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_team_games_balanced"
+[0m16:50:37.099109 [debug] [Thread-2 (]: SQL status: OK in 0.001 seconds
+[0m16:50:37.103261 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: Close
+[0m16:50:37.105377 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c6d5d6c1-dcf3-462b-a750-ed4a760730e3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105fe5c80>]}
+[0m16:50:37.107599 [info ] [Thread-2 (]: 2 of 25 OK created sql view model main.stg_nba__schedule_games ................. [[32mOK[0m in 0.42s]
+[0m16:50:37.111197 [debug] [Thread-2 (]: Finished running node model.nba_toy_dbt.stg_nba__schedule_games
+[0m16:50:37.113223 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"
+[0m16:50:37.115203 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.assert_team_games_box_score_consistency
+[0m16:50:37.117261 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_balanced"
+[0m16:50:37.119099 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a: BEGIN
+[0m16:50:37.121174 [info ] [Thread-2 (]: 6 of 25 START test assert_team_games_box_score_consistency ..................... [RUN]
+[0m16:50:37.123057 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_team_games_balanced: BEGIN
+[0m16:50:37.124807 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m16:50:37.126659 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.nba_toy_dbt.stg_nba__schedule_games, now test.nba_toy_dbt.assert_team_games_box_score_consistency)
+[0m16:50:37.128377 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:50:37.130394 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.assert_team_games_box_score_consistency
+[0m16:50:37.132358 [debug] [Thread-4 (]: SQL status: OK in 0.008 seconds
+[0m16:50:37.136343 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_team_games_box_score_consistency"
+[0m16:50:37.137870 [debug] [Thread-3 (]: SQL status: OK in 0.009 seconds
+[0m16:50:37.139371 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"
+[0m16:50:37.140953 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_balanced"
+[0m16:50:37.142520 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        game_result as value_field,
+        count(*) as n_records
+
+    from "nba"."main"."stg_nba__team_games"
+    group by game_result
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'W','L'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.144220 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_team_games_balanced: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_team_games_balanced"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select game_id
+from "nba"."main"."stg_nba__team_games"
+group by 1
+having count(*) != 2
+    or count(*) filter (where game_result = 'W') != 1
+    or count(*) filter (where game_result = 'L') != 1
+    or abs(sum(plus_minus)) > 0.001
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.146044 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.assert_team_games_box_score_consistency
+[0m16:50:37.150410 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_team_games_box_score_consistency"
+[0m16:50:37.152437 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_box_score_consistency"
+[0m16:50:37.153855 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_team_games_box_score_consistency: BEGIN
+[0m16:50:37.155458 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:50:37.157221 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m16:50:37.158883 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_box_score_consistency"
+[0m16:50:37.160325 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_team_games_box_score_consistency: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_team_games_box_score_consistency"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select *
+from "nba"."main"."stg_nba__team_games"
+where field_goals_made > field_goals_attempted
+   or three_pointers_made > three_pointers_attempted
+   or free_throws_made > free_throws_attempted
+   or rebounds != offensive_rebounds + defensive_rebounds
+   or minutes_played < 0
+   or field_goal_percentage not between 0 and 1
+   or three_point_percentage not between 0 and 1
+   or free_throw_percentage not between 0 and 1
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.272968 [debug] [Thread-4 (]: SQL status: OK in 0.127 seconds
+[0m16:50:37.283871 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a: ROLLBACK
+[0m16:50:37.286181 [debug] [Thread-3 (]: SQL status: OK in 0.139 seconds
+[0m16:50:37.288572 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a: Close
+[0m16:50:37.293373 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_team_games_balanced: ROLLBACK
+[0m16:50:37.295730 [debug] [Thread-2 (]: SQL status: OK in 0.134 seconds
+[0m16:50:37.298020 [info ] [Thread-4 (]: 4 of 25 PASS accepted_values_stg_nba__team_games_game_result__W__L ............. [[32mPASS[0m in 0.34s]
+[0m16:50:37.301253 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a
+[0m16:50:37.302992 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_team_games_balanced: Close
+[0m16:50:37.307462 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_team_games_box_score_consistency: ROLLBACK
+[0m16:50:37.309385 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.assert_team_games_unique_grain
+[0m16:50:37.311656 [error] [Thread-3 (]: 5 of 25 FAIL 61 assert_team_games_balanced ..................................... [[31mFAIL 61[0m in 0.36s]
+[0m16:50:37.313918 [info ] [Thread-4 (]: 7 of 25 START test assert_team_games_unique_grain .............................. [RUN]
+[0m16:50:37.315926 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_team_games_box_score_consistency: Close
+[0m16:50:37.318448 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.assert_team_games_balanced
+[0m16:50:37.319992 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a, now test.nba_toy_dbt.assert_team_games_unique_grain)
+[0m16:50:37.321736 [info ] [Thread-2 (]: 6 of 25 PASS assert_team_games_box_score_consistency ........................... [[32mPASS[0m in 0.20s]
+[0m16:50:37.323211 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b
+[0m16:50:37.325457 [debug] [Thread-7 (]: Marking all children of 'test.nba_toy_dbt.assert_team_games_balanced' to be skipped because of status 'fail'.  Reason: Got 61 results, configured to fail if != 0.
+[0m16:50:37.326871 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.assert_team_games_unique_grain
+[0m16:50:37.329165 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.assert_team_games_box_score_consistency
+[0m16:50:37.330600 [info ] [Thread-3 (]: 8 of 25 START test not_null_stg_nba__team_games_game_date ...................... [RUN]
+[0m16:50:37.334302 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_team_games_unique_grain"
+[0m16:50:37.335807 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88
+[0m16:50:37.337295 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_team_games_balanced, now test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b)
+[0m16:50:37.338925 [info ] [Thread-2 (]: 9 of 25 START test not_null_stg_nba__team_games_game_id ........................ [RUN]
+[0m16:50:37.340610 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b
+[0m16:50:37.342125 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_team_games_box_score_consistency, now test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88)
+[0m16:50:37.343576 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.assert_team_games_unique_grain
+[0m16:50:37.357603 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88
+[0m16:50:37.359142 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"
+[0m16:50:37.362124 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_team_games_unique_grain"
+[0m16:50:37.370621 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"
+[0m16:50:37.372777 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_unique_grain"
+[0m16:50:37.374147 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b
+[0m16:50:37.375442 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88
+[0m16:50:37.376665 [debug] [Thread-4 (]: On test.nba_toy_dbt.assert_team_games_unique_grain: BEGIN
+[0m16:50:37.379991 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"
+[0m16:50:37.383023 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"
+[0m16:50:37.384352 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:50:37.386283 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"
+[0m16:50:37.387612 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b: BEGIN
+[0m16:50:37.389012 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"
+[0m16:50:37.390259 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:50:37.391458 [debug] [Thread-4 (]: SQL status: OK in 0.007 seconds
+[0m16:50:37.392676 [debug] [Thread-1 (]: SQL status: OK in 0.621 seconds
+[0m16:50:37.394063 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88: BEGIN
+[0m16:50:37.395488 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_unique_grain"
+[0m16:50:37.396729 [debug] [Thread-3 (]: SQL status: OK in 0.006 seconds
+[0m16:50:37.400712 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:50:37.401933 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:50:37.403096 [debug] [Thread-4 (]: On test.nba_toy_dbt.assert_team_games_unique_grain: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_team_games_unique_grain"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select team_id, game_id
+from "nba"."main"."stg_nba__team_games"
+group by 1, 2
+having count(*) > 1
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.404183 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"
+[0m16:50:37.405294 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__player_games"} */
+alter view "nba"."main"."stg_nba__player_games__dbt_tmp" rename to "stg_nba__player_games"
+[0m16:50:37.406678 [debug] [Thread-2 (]: SQL status: OK in 0.005 seconds
+[0m16:50:37.407811 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_date
+from "nba"."main"."stg_nba__team_games"
+where game_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.409035 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"
+[0m16:50:37.410308 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m16:50:37.411400 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_id
+from "nba"."main"."stg_nba__team_games"
+where game_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.414285 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: COMMIT
+[0m16:50:37.415775 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:50:37.417353 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: COMMIT
+[0m16:50:37.419244 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m16:50:37.422852 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:50:37.424012 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__player_games"} */
+
+      drop view if exists "nba"."main"."stg_nba__player_games__dbt_backup" cascade
+    
+[0m16:50:37.425290 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m16:50:37.427771 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: Close
+[0m16:50:37.429267 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'c6d5d6c1-dcf3-462b-a750-ed4a760730e3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10630c9b0>]}
+[0m16:50:37.430832 [info ] [Thread-1 (]: 1 of 25 OK created sql view model main.stg_nba__player_games ................... [[32mOK[0m in 0.74s]
+[0m16:50:37.432926 [debug] [Thread-1 (]: Finished running node model.nba_toy_dbt.stg_nba__player_games
+[0m16:50:37.434228 [debug] [Thread-1 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a
+[0m16:50:37.435996 [info ] [Thread-1 (]: 10 of 25 START test not_null_stg_nba__team_games_season_id ..................... [RUN]
+[0m16:50:37.438080 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nba_toy_dbt.stg_nba__player_games, now test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a)
+[0m16:50:37.439772 [debug] [Thread-1 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a
+[0m16:50:37.449401 [debug] [Thread-1 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"
+[0m16:50:37.451292 [debug] [Thread-1 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a
+[0m16:50:37.454389 [debug] [Thread-1 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"
+[0m16:50:37.456043 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"
+[0m16:50:37.457338 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a: BEGIN
+[0m16:50:37.458613 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:50:37.460119 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m16:50:37.461399 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"
+[0m16:50:37.462714 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select season_id
+from "nba"."main"."stg_nba__team_games"
+where season_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.496809 [debug] [Thread-4 (]: SQL status: OK in 0.090 seconds
+[0m16:50:37.501177 [debug] [Thread-4 (]: On test.nba_toy_dbt.assert_team_games_unique_grain: ROLLBACK
+[0m16:50:37.503088 [debug] [Thread-3 (]: SQL status: OK in 0.093 seconds
+[0m16:50:37.505113 [debug] [Thread-4 (]: On test.nba_toy_dbt.assert_team_games_unique_grain: Close
+[0m16:50:37.509587 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b: ROLLBACK
+[0m16:50:37.511554 [debug] [Thread-2 (]: SQL status: OK in 0.096 seconds
+[0m16:50:37.513453 [info ] [Thread-4 (]: 7 of 25 PASS assert_team_games_unique_grain .................................... [[32mPASS[0m in 0.19s]
+[0m16:50:37.516104 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.assert_team_games_unique_grain
+[0m16:50:37.517635 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b
+[0m16:50:37.521211 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88: ROLLBACK
+[0m16:50:37.522633 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b: Close
+[0m16:50:37.524086 [info ] [Thread-4 (]: 11 of 25 START test not_null_stg_nba__team_games_team_id ....................... [RUN]
+[0m16:50:37.526080 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_team_games_unique_grain, now test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b)
+[0m16:50:37.527337 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88: Close
+[0m16:50:37.528595 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b
+[0m16:50:37.530021 [info ] [Thread-3 (]: 8 of 25 PASS not_null_stg_nba__team_games_game_date ............................ [[32mPASS[0m in 0.19s]
+[0m16:50:37.531586 [info ] [Thread-2 (]: 9 of 25 PASS not_null_stg_nba__team_games_game_id .............................. [[32mPASS[0m in 0.19s]
+[0m16:50:37.540212 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"
+[0m16:50:37.542690 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b
+[0m16:50:37.544811 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88
+[0m16:50:37.546235 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e
+[0m16:50:37.547538 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.assert_schedule_games_valid
+[0m16:50:37.549263 [info ] [Thread-3 (]: 12 of 25 START test accepted_values_stg_nba__schedule_games_game_status__1__2__3  [RUN]
+[0m16:50:37.550846 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b
+[0m16:50:37.552418 [info ] [Thread-2 (]: 13 of 25 START test assert_schedule_games_valid ................................ [RUN]
+[0m16:50:37.554653 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b, now test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e)
+[0m16:50:37.558044 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"
+[0m16:50:37.559637 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88, now test.nba_toy_dbt.assert_schedule_games_valid)
+[0m16:50:37.561171 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e
+[0m16:50:37.562491 [debug] [Thread-1 (]: SQL status: OK in 0.098 seconds
+[0m16:50:37.563980 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.assert_schedule_games_valid
+[0m16:50:37.573343 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"
+[0m16:50:37.576474 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_schedule_games_valid"
+[0m16:50:37.579604 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a: ROLLBACK
+[0m16:50:37.580911 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"
+[0m16:50:37.582429 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b: BEGIN
+[0m16:50:37.583693 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:50:37.585052 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e
+[0m16:50:37.588086 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"
+[0m16:50:37.589448 [debug] [Thread-4 (]: SQL status: OK in 0.006 seconds
+[0m16:50:37.590874 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.assert_schedule_games_valid
+[0m16:50:37.592143 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a: Close
+[0m16:50:37.593369 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"
+[0m16:50:37.596620 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_schedule_games_valid"
+[0m16:50:37.597960 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"
+[0m16:50:37.599239 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select team_id
+from "nba"."main"."stg_nba__team_games"
+where team_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.600547 [info ] [Thread-1 (]: 10 of 25 PASS not_null_stg_nba__team_games_season_id ........................... [[32mPASS[0m in 0.16s]
+[0m16:50:37.601749 [debug] [Thread-3 (]: On test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e: BEGIN
+[0m16:50:37.603070 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_schedule_games_valid"
+[0m16:50:37.604797 [debug] [Thread-1 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a
+[0m16:50:37.605864 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:50:37.606898 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_schedule_games_valid: BEGIN
+[0m16:50:37.607955 [debug] [Thread-1 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf
+[0m16:50:37.609412 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:50:37.610692 [info ] [Thread-1 (]: 14 of 25 START test not_null_stg_nba__schedule_games_game_id ................... [RUN]
+[0m16:50:37.611797 [debug] [Thread-3 (]: SQL status: OK in 0.006 seconds
+[0m16:50:37.613060 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a, now test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf)
+[0m16:50:37.614148 [debug] [Thread-2 (]: SQL status: OK in 0.005 seconds
+[0m16:50:37.615175 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"
+[0m16:50:37.616220 [debug] [Thread-1 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf
+[0m16:50:37.617264 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_schedule_games_valid"
+[0m16:50:37.618334 [debug] [Thread-3 (]: On test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        game_status as value_field,
+        count(*) as n_records
+
+    from "nba"."main"."stg_nba__schedule_games"
+    group by game_status
+
+)
+
+select *
+from all_values
+where value_field not in (
+    '1','2','3'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.626196 [debug] [Thread-1 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"
+[0m16:50:37.627301 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_schedule_games_valid: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_schedule_games_valid"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select *
+from "nba"."main"."stg_nba__schedule_games"
+where home_team_id = away_team_id
+   or game_datetime_utc is null
+   or (
+       game_status = 3
+       and (home_team_score is null or away_team_score is null)
+   )
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.628898 [debug] [Thread-1 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf
+[0m16:50:37.632384 [debug] [Thread-1 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"
+[0m16:50:37.633906 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"
+[0m16:50:37.635020 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf: BEGIN
+[0m16:50:37.636056 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:50:37.637320 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m16:50:37.638355 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"
+[0m16:50:37.639399 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_id
+from "nba"."main"."stg_nba__schedule_games"
+where game_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.688593 [debug] [Thread-4 (]: SQL status: OK in 0.086 seconds
+[0m16:50:37.692345 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b: ROLLBACK
+[0m16:50:37.693801 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b: Close
+[0m16:50:37.695315 [info ] [Thread-4 (]: 11 of 25 PASS not_null_stg_nba__team_games_team_id ............................. [[32mPASS[0m in 0.17s]
+[0m16:50:37.697603 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b
+[0m16:50:37.699064 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2
+[0m16:50:37.700604 [info ] [Thread-4 (]: 15 of 25 START test not_null_stg_nba__schedule_games_game_status ............... [RUN]
+[0m16:50:37.702261 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b, now test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2)
+[0m16:50:37.703681 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2
+[0m16:50:37.714473 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"
+[0m16:50:37.716583 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2
+[0m16:50:37.720119 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"
+[0m16:50:37.722027 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"
+[0m16:50:37.723483 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2: BEGIN
+[0m16:50:37.724890 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:50:37.726597 [debug] [Thread-4 (]: SQL status: OK in 0.002 seconds
+[0m16:50:37.728002 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"
+[0m16:50:37.729447 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_status
+from "nba"."main"."stg_nba__schedule_games"
+where game_status is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:37.981726 [debug] [Thread-3 (]: SQL status: OK in 0.353 seconds
+[0m16:50:37.986926 [debug] [Thread-3 (]: On test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e: ROLLBACK
+[0m16:50:37.989304 [debug] [Thread-3 (]: On test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e: Close
+[0m16:50:37.992093 [info ] [Thread-3 (]: 12 of 25 PASS accepted_values_stg_nba__schedule_games_game_status__1__2__3 ..... [[32mPASS[0m in 0.44s]
+[0m16:50:37.996046 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e
+[0m16:50:37.998842 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef
+[0m16:50:38.001639 [info ] [Thread-3 (]: 16 of 25 START test not_null_stg_nba__schedule_games_league_id ................. [RUN]
+[0m16:50:38.004112 [debug] [Thread-2 (]: SQL status: OK in 0.375 seconds
+[0m16:50:38.006431 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e, now test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef)
+[0m16:50:38.008854 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef
+[0m16:50:38.013900 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_schedule_games_valid: ROLLBACK
+[0m16:50:38.027284 [debug] [Thread-1 (]: SQL status: OK in 0.387 seconds
+[0m16:50:38.026679 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"
+[0m16:50:38.030794 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_schedule_games_valid: Close
+[0m16:50:38.034915 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf: ROLLBACK
+[0m16:50:38.036713 [info ] [Thread-2 (]: 13 of 25 PASS assert_schedule_games_valid ...................................... [[32mPASS[0m in 0.48s]
+[0m16:50:38.039580 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.assert_schedule_games_valid
+[0m16:50:38.041172 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5
+[0m16:50:38.042859 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef
+[0m16:50:38.044537 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf: Close
+[0m16:50:38.046073 [info ] [Thread-2 (]: 17 of 25 START test not_null_stg_nba__schedule_games_season_year ............... [RUN]
+[0m16:50:38.050218 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"
+[0m16:50:38.052603 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_schedule_games_valid, now test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5)
+[0m16:50:38.054525 [info ] [Thread-1 (]: 14 of 25 PASS not_null_stg_nba__schedule_games_game_id ......................... [[32mPASS[0m in 0.44s]
+[0m16:50:38.056418 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5
+[0m16:50:38.058909 [debug] [Thread-1 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf
+[0m16:50:38.069047 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"
+[0m16:50:38.070903 [debug] [Thread-1 (]: Began running node test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288
+[0m16:50:38.072695 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"
+[0m16:50:38.074494 [info ] [Thread-1 (]: 18 of 25 START test unique_stg_nba__schedule_games_game_id ..................... [RUN]
+[0m16:50:38.076412 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef: BEGIN
+[0m16:50:38.078150 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf, now test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288)
+[0m16:50:38.079815 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:50:38.081395 [debug] [Thread-1 (]: Began compiling node test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288
+[0m16:50:38.083236 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5
+[0m16:50:38.097888 [debug] [Thread-1 (]: Writing injected SQL for node "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"
+[0m16:50:38.100014 [debug] [Thread-3 (]: SQL status: OK in 0.020 seconds
+[0m16:50:38.103793 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"
+[0m16:50:38.105357 [debug] [Thread-4 (]: SQL status: OK in 0.374 seconds
+[0m16:50:38.106959 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"
+[0m16:50:38.108779 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select league_id
+from "nba"."main"."stg_nba__schedule_games"
+where league_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:38.112323 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2: ROLLBACK
+[0m16:50:38.113628 [debug] [Thread-1 (]: Began executing node test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288
+[0m16:50:38.115330 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"
+[0m16:50:38.119791 [debug] [Thread-1 (]: Writing runtime sql for node "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"
+[0m16:50:38.121251 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2: Close
+[0m16:50:38.122640 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5: BEGIN
+[0m16:50:38.126190 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:50:38.125039 [info ] [Thread-4 (]: 15 of 25 PASS not_null_stg_nba__schedule_games_game_status ..................... [[32mPASS[0m in 0.42s]
+[0m16:50:38.128936 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"
+[0m16:50:38.130986 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2
+[0m16:50:38.132232 [debug] [Thread-2 (]: SQL status: OK in 0.006 seconds
+[0m16:50:38.133422 [debug] [Thread-1 (]: On test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288: BEGIN
+[0m16:50:38.134676 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1
+[0m16:50:38.135914 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"
+[0m16:50:38.137105 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:50:38.138336 [info ] [Thread-4 (]: 19 of 25 START test accepted_values_stg_nba__player_games_game_result__W__L .... [RUN]
+[0m16:50:38.139608 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select season_year
+from "nba"."main"."stg_nba__schedule_games"
+where season_year is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:38.141189 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2, now test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1)
+[0m16:50:38.142672 [debug] [Thread-1 (]: SQL status: OK in 0.006 seconds
+[0m16:50:38.144069 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1
+[0m16:50:38.145512 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"
+[0m16:50:38.154908 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"
+[0m16:50:38.156835 [debug] [Thread-1 (]: On test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    game_id as unique_field,
+    count(*) as n_records
+
+from "nba"."main"."stg_nba__schedule_games"
+where game_id is not null
+group by game_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:38.159208 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1
+[0m16:50:38.162658 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"
+[0m16:50:38.164374 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"
+[0m16:50:38.165606 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1: BEGIN
+[0m16:50:38.166811 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:50:38.168283 [debug] [Thread-4 (]: SQL status: OK in 0.001 seconds
+[0m16:50:38.169907 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"
+[0m16:50:38.171259 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        game_result as value_field,
+        count(*) as n_records
+
+    from "nba"."main"."stg_nba__player_games"
+    group by game_result
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'W','L'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:38.350307 [debug] [Thread-3 (]: SQL status: OK in 0.235 seconds
+[0m16:50:38.354467 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef: ROLLBACK
+[0m16:50:38.356726 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef: Close
+[0m16:50:38.359034 [info ] [Thread-3 (]: 16 of 25 PASS not_null_stg_nba__schedule_games_league_id ....................... [[32mPASS[0m in 0.35s]
+[0m16:50:38.362248 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef
+[0m16:50:38.364030 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.assert_player_games_box_score_consistency
+[0m16:50:38.365897 [info ] [Thread-3 (]: 20 of 25 START test assert_player_games_box_score_consistency .................. [RUN]
+[0m16:50:38.367863 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef, now test.nba_toy_dbt.assert_player_games_box_score_consistency)
+[0m16:50:38.369779 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.assert_player_games_box_score_consistency
+[0m16:50:38.373984 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_player_games_box_score_consistency"
+[0m16:50:38.376303 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.assert_player_games_box_score_consistency
+[0m16:50:38.380012 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_player_games_box_score_consistency"
+[0m16:50:38.382313 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.assert_player_games_box_score_consistency"
+[0m16:50:38.384013 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_player_games_box_score_consistency: BEGIN
+[0m16:50:38.385459 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:50:38.387435 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m16:50:38.388939 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.assert_player_games_box_score_consistency"
+[0m16:50:38.391049 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_player_games_box_score_consistency: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_player_games_box_score_consistency"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select *
+from "nba"."main"."stg_nba__player_games"
+where field_goals_made > field_goals_attempted
+   or three_pointers_made > three_pointers_attempted
+   or free_throws_made > free_throws_attempted
+   or rebounds != offensive_rebounds + defensive_rebounds
+   or seconds_played < 0
+   or field_goal_percentage not between 0 and 1
+   or three_point_percentage not between 0 and 1
+   or free_throw_percentage not between 0 and 1
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:38.399517 [debug] [Thread-2 (]: SQL status: OK in 0.256 seconds
+[0m16:50:38.403955 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5: ROLLBACK
+[0m16:50:38.406028 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5: Close
+[0m16:50:38.408052 [info ] [Thread-2 (]: 17 of 25 PASS not_null_stg_nba__schedule_games_season_year ..................... [[32mPASS[0m in 0.36s]
+[0m16:50:38.411665 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5
+[0m16:50:38.413470 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.assert_player_games_unique_grain
+[0m16:50:38.415233 [debug] [Thread-1 (]: SQL status: OK in 0.256 seconds
+[0m16:50:38.418025 [info ] [Thread-2 (]: 21 of 25 START test assert_player_games_unique_grain ........................... [RUN]
+[0m16:50:38.420104 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5, now test.nba_toy_dbt.assert_player_games_unique_grain)
+[0m16:50:38.423865 [debug] [Thread-1 (]: On test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288: ROLLBACK
+[0m16:50:38.425333 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.assert_player_games_unique_grain
+[0m16:50:38.428891 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_player_games_unique_grain"
+[0m16:50:38.430522 [debug] [Thread-1 (]: On test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288: Close
+[0m16:50:38.432297 [info ] [Thread-1 (]: 18 of 25 PASS unique_stg_nba__schedule_games_game_id ........................... [[32mPASS[0m in 0.35s]
+[0m16:50:38.434627 [debug] [Thread-1 (]: Finished running node test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288
+[0m16:50:38.436058 [debug] [Thread-1 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5
+[0m16:50:38.437531 [info ] [Thread-1 (]: 22 of 25 START test not_null_stg_nba__player_games_game_date ................... [RUN]
+[0m16:50:38.439031 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.assert_player_games_unique_grain
+[0m16:50:38.440493 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288, now test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5)
+[0m16:50:38.443981 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_player_games_unique_grain"
+[0m16:50:38.445454 [debug] [Thread-1 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5
+[0m16:50:38.456059 [debug] [Thread-1 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"
+[0m16:50:38.458155 [debug] [Thread-1 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5
+[0m16:50:38.461985 [debug] [Thread-1 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"
+[0m16:50:38.463633 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_player_games_unique_grain"
+[0m16:50:38.465291 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_player_games_unique_grain: BEGIN
+[0m16:50:38.466736 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:50:38.468489 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"
+[0m16:50:38.470072 [debug] [Thread-2 (]: SQL status: OK in 0.003 seconds
+[0m16:50:38.471515 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5: BEGIN
+[0m16:50:38.472972 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_player_games_unique_grain"
+[0m16:50:38.474403 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:50:38.475832 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_player_games_unique_grain: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_player_games_unique_grain"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select player_id, game_id
+from "nba"."main"."stg_nba__player_games"
+group by 1, 2
+having count(*) > 1
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:38.477591 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m16:50:38.479072 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"
+[0m16:50:38.480556 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_date
+from "nba"."main"."stg_nba__player_games"
+where game_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:38.829444 [debug] [Thread-4 (]: SQL status: OK in 0.657 seconds
+[0m16:50:38.833982 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1: ROLLBACK
+[0m16:50:38.836065 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1: Close
+[0m16:50:38.838298 [info ] [Thread-4 (]: 19 of 25 PASS accepted_values_stg_nba__player_games_game_result__W__L .......... [[32mPASS[0m in 0.70s]
+[0m16:50:38.841208 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1
+[0m16:50:38.842996 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82
+[0m16:50:38.844822 [info ] [Thread-4 (]: 23 of 25 START test not_null_stg_nba__player_games_game_id ..................... [RUN]
+[0m16:50:38.846853 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1, now test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82)
+[0m16:50:38.848775 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82
+[0m16:50:38.860098 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"
+[0m16:50:38.862784 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82
+[0m16:50:38.867343 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"
+[0m16:50:38.869898 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"
+[0m16:50:38.871889 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82: BEGIN
+[0m16:50:38.873686 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:50:38.875487 [debug] [Thread-4 (]: SQL status: OK in 0.002 seconds
+[0m16:50:38.877010 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"
+[0m16:50:38.878485 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_id
+from "nba"."main"."stg_nba__player_games"
+where game_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:39.102427 [debug] [Thread-3 (]: SQL status: OK in 0.709 seconds
+[0m16:50:39.106709 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_player_games_box_score_consistency: ROLLBACK
+[0m16:50:39.108399 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_player_games_box_score_consistency: Close
+[0m16:50:39.110153 [info ] [Thread-3 (]: 20 of 25 PASS assert_player_games_box_score_consistency ........................ [[32mPASS[0m in 0.74s]
+[0m16:50:39.112458 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.assert_player_games_box_score_consistency
+[0m16:50:39.113901 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed
+[0m16:50:39.115669 [info ] [Thread-3 (]: 24 of 25 START test not_null_stg_nba__player_games_player_id ................... [RUN]
+[0m16:50:39.117805 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_player_games_box_score_consistency, now test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed)
+[0m16:50:39.119480 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed
+[0m16:50:39.136641 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"
+[0m16:50:39.139052 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed
+[0m16:50:39.142498 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"
+[0m16:50:39.144302 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"
+[0m16:50:39.145726 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed: BEGIN
+[0m16:50:39.147501 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:50:39.149569 [debug] [Thread-3 (]: SQL status: OK in 0.002 seconds
+[0m16:50:39.151370 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"
+[0m16:50:39.153264 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select player_id
+from "nba"."main"."stg_nba__player_games"
+where player_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:39.188843 [debug] [Thread-1 (]: SQL status: OK in 0.707 seconds
+[0m16:50:39.191012 [debug] [Thread-2 (]: SQL status: OK in 0.714 seconds
+[0m16:50:39.195108 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_player_games_unique_grain: ROLLBACK
+[0m16:50:39.199023 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5: ROLLBACK
+[0m16:50:39.200866 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_player_games_unique_grain: Close
+[0m16:50:39.202305 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5: Close
+[0m16:50:39.204100 [info ] [Thread-2 (]: 21 of 25 PASS assert_player_games_unique_grain ................................. [[32mPASS[0m in 0.78s]
+[0m16:50:39.205827 [info ] [Thread-1 (]: 22 of 25 PASS not_null_stg_nba__player_games_game_date ......................... [[32mPASS[0m in 0.77s]
+[0m16:50:39.208155 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.assert_player_games_unique_grain
+[0m16:50:39.210468 [debug] [Thread-1 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5
+[0m16:50:39.211967 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8
+[0m16:50:39.213747 [info ] [Thread-2 (]: 25 of 25 START test not_null_stg_nba__player_games_team_id ..................... [RUN]
+[0m16:50:39.215328 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_player_games_unique_grain, now test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8)
+[0m16:50:39.216729 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8
+[0m16:50:39.226565 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"
+[0m16:50:39.228541 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8
+[0m16:50:39.231950 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"
+[0m16:50:39.233957 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"
+[0m16:50:39.235375 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8: BEGIN
+[0m16:50:39.236745 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:50:39.238430 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m16:50:39.239821 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"
+[0m16:50:39.241233 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select team_id
+from "nba"."main"."stg_nba__player_games"
+where team_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:50:39.520215 [debug] [Thread-4 (]: SQL status: OK in 0.640 seconds
+[0m16:50:39.524489 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82: ROLLBACK
+[0m16:50:39.526101 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82: Close
+[0m16:50:39.527626 [info ] [Thread-4 (]: 23 of 25 PASS not_null_stg_nba__player_games_game_id ........................... [[32mPASS[0m in 0.68s]
+[0m16:50:39.529602 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82
+[0m16:50:39.715832 [debug] [Thread-3 (]: SQL status: OK in 0.561 seconds
+[0m16:50:39.719079 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed: ROLLBACK
+[0m16:50:39.720335 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed: Close
+[0m16:50:39.721713 [info ] [Thread-3 (]: 24 of 25 PASS not_null_stg_nba__player_games_player_id ......................... [[32mPASS[0m in 0.60s]
+[0m16:50:39.723446 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed
+[0m16:50:39.775838 [debug] [Thread-2 (]: SQL status: OK in 0.533 seconds
+[0m16:50:39.779505 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8: ROLLBACK
+[0m16:50:39.780815 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8: Close
+[0m16:50:39.782151 [info ] [Thread-2 (]: 25 of 25 PASS not_null_stg_nba__player_games_team_id ........................... [[32mPASS[0m in 0.57s]
+[0m16:50:39.783972 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8
+[0m16:50:39.785960 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:50:39.787101 [debug] [MainThread]: On master: BEGIN
+[0m16:50:39.788095 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:50:39.789333 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m16:50:39.790337 [debug] [MainThread]: On master: COMMIT
+[0m16:50:39.791319 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:50:39.792321 [debug] [MainThread]: On master: COMMIT
+[0m16:50:39.793358 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m16:50:39.794327 [debug] [MainThread]: On master: Close
+[0m16:50:39.795405 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:50:39.796412 [debug] [MainThread]: Connection 'test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5' was properly closed.
+[0m16:50:39.797366 [debug] [MainThread]: Connection 'test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed' was properly closed.
+[0m16:50:39.798312 [debug] [MainThread]: Connection 'test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8' was properly closed.
+[0m16:50:39.799249 [debug] [MainThread]: Connection 'test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82' was properly closed.
+[0m16:50:39.800289 [info ] [MainThread]: 
+[0m16:50:39.801291 [info ] [MainThread]: Finished running 22 data tests, 3 view models in 0 hours 0 minutes and 3.26 seconds (3.26s).
+[0m16:50:39.817809 [debug] [MainThread]: Command end result
+[0m16:50:39.864038 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/brendan/nba_toy_dbt/target/manifest.json
+[0m16:50:39.867190 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/brendan/nba_toy_dbt/target/semantic_manifest.json
+[0m16:50:39.869968 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/brendan/nba_toy_dbt/target/osi_document.json
+[0m16:50:39.877713 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/brendan/nba_toy_dbt/target/run_results.json
+[0m16:50:39.878801 [info ] [MainThread]: 
+[0m16:50:39.879746 [info ] [MainThread]: [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[0m16:50:39.880635 [info ] [MainThread]: 
+[0m16:50:39.881592 [error] [MainThread]: [[31mERROR[0m]: in test assert_team_games_balanced (tests/assert_team_games_balanced.sql)
+[0m16:50:39.882560 [error] [MainThread]:   Got 61 results, configured to fail if != 0
+[0m16:50:39.883413 [info ] [MainThread]: 
+[0m16:50:39.884311 [info ] [MainThread]:   compiled code at target/compiled/nba_toy_dbt/tests/assert_team_games_balanced.sql
+[0m16:50:39.885173 [info ] [MainThread]: 
+[0m16:50:39.886092 [info ] [MainThread]: Done. PASS=24 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=25
+[0m16:50:39.888984 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 5.5592647, "process_in_blocks": "0", "process_kernel_time": 0.92675, "process_mem_max_rss": "425639936", "process_out_blocks": "0", "process_user_time": 12.16592}
+[0m16:50:39.890511 [debug] [MainThread]: Command `dbt build` failed at 16:50:39.889980 after 5.56 seconds
+[0m16:50:39.891502 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105e5c5d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1042decd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1054d44b0>]}
+[0m16:50:39.892453 [debug] [MainThread]: Flushing usage events
+[0m16:50:39.901087 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:51:00.831005 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1106ecec0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x112bbb390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x112bbb610>]}
+
+
+============================== 16:51:00.846343 | fff1c83b-2384-43f8-8f37-21076fb1dd98 ==============================
+[0m16:51:00.846343 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:51:00.847520 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_format': 'default', 'no_print': 'None', 'hints_enabled': 'True', 'log_path': '/Users/brendan/nba_toy_dbt/logs', 'log_cache_events': 'False', 'static_parser': 'True', 'warn_error': 'None', 'quiet': 'False', 'debug': 'False', 'fail_fast': 'False', 'introspect': 'True', 'write_json': 'True', 'maximum_seed_size_mib': '1', 'partial_parse': 'True', 'target_path': 'None', 'use_colors': 'True', 'printer_width': '80', 'profiles_dir': '.', 'indirect_selection': 'eager', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'empty': 'False', 'use_experimental_parser': 'False', 'invocation_command': 'dbt build --profiles-dir .'}
+[0m16:51:01.166316 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'fff1c83b-2384-43f8-8f37-21076fb1dd98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x110cd9220>]}
+[0m16:51:01.223110 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'fff1c83b-2384-43f8-8f37-21076fb1dd98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1075ed7b0>]}
+[0m16:51:01.227063 [info ] [MainThread]: Registered adapter: duckdb=1.11.0
+[0m16:51:01.300113 [debug] [MainThread]: checksum: b8b23b2efe2ddbaa5225146fe469011afb0eded34f55b26d4bc081732a02e4a8, vars: {}, profile: nba_toy_dbt, target: dev, version: 1.12.0
+[0m16:51:01.497696 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m16:51:01.499038 [debug] [MainThread]: Partial parsing: updated file: nba_toy_dbt://tests/assert_team_games_balanced.sql
+[0m16:51:01.668586 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 2 unused configuration paths:
+- models.nba_toy_dbt.intermediate
+- models.nba_toy_dbt.marts
+[0m16:51:01.672832 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'fff1c83b-2384-43f8-8f37-21076fb1dd98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x113011b50>]}
+[0m16:51:01.781266 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/brendan/nba_toy_dbt/target/manifest.json
+[0m16:51:01.784724 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/brendan/nba_toy_dbt/target/semantic_manifest.json
+[0m16:51:01.807931 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/brendan/nba_toy_dbt/target/osi_document.json
+[0m16:51:01.838317 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'fff1c83b-2384-43f8-8f37-21076fb1dd98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x11361b2f0>]}
+[0m16:51:01.839506 [info ] [MainThread]: Found 3 models, 22 data tests, 500 macros
+[0m16:51:01.842949 [info ] [MainThread]: 
+[0m16:51:01.844033 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:51:01.844948 [info ] [MainThread]: 
+[0m16:51:01.846047 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m16:51:01.850941 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_nba'
+[0m16:51:01.900025 [debug] [ThreadPool]: Using duckdb connection "list_nba"
+[0m16:51:01.901053 [debug] [ThreadPool]: On list_nba: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "connection_name": "list_nba"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"nba"'
+    
+  
+  
+[0m16:51:01.901952 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:51:01.925809 [debug] [ThreadPool]: SQL status: OK in 0.024 seconds
+[0m16:51:01.928654 [debug] [ThreadPool]: On list_nba: Close
+[0m16:51:01.929925 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_nba, now create_nba_main)
+[0m16:51:01.930976 [debug] [ThreadPool]: Creating schema "database: "nba"
+schema: "main"
+"
+[0m16:51:01.938074 [debug] [ThreadPool]: Using duckdb connection "create_nba_main"
+[0m16:51:01.939040 [debug] [ThreadPool]: On create_nba_main: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "connection_name": "create_nba_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='nba'
+        and type != 'duckdb'
+    
+  
+[0m16:51:01.939952 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m16:51:01.942013 [debug] [ThreadPool]: SQL status: OK in 0.002 seconds
+[0m16:51:01.944287 [debug] [ThreadPool]: Using duckdb connection "create_nba_main"
+[0m16:51:01.945222 [debug] [ThreadPool]: On create_nba_main: BEGIN
+[0m16:51:01.946212 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:51:01.947083 [debug] [ThreadPool]: Using duckdb connection "create_nba_main"
+[0m16:51:01.947947 [debug] [ThreadPool]: On create_nba_main: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "connection_name": "create_nba_main"} */
+
+    
+    
+        create schema if not exists "nba"."main"
+    
+[0m16:51:01.948966 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:51:01.950560 [debug] [ThreadPool]: On create_nba_main: COMMIT
+[0m16:51:01.951447 [debug] [ThreadPool]: Using duckdb connection "create_nba_main"
+[0m16:51:01.952311 [debug] [ThreadPool]: On create_nba_main: COMMIT
+[0m16:51:01.953246 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:51:01.954117 [debug] [ThreadPool]: On create_nba_main: Close
+[0m16:51:01.955736 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_nba_main, now list_nba_main)
+[0m16:51:01.960428 [debug] [ThreadPool]: Using duckdb connection "list_nba_main"
+[0m16:51:01.961414 [debug] [ThreadPool]: On list_nba_main: BEGIN
+[0m16:51:01.962307 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m16:51:01.963468 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m16:51:01.964353 [debug] [ThreadPool]: Using duckdb connection "list_nba_main"
+[0m16:51:01.965246 [debug] [ThreadPool]: On list_nba_main: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "connection_name": "list_nba_main"} */
+select
+      'nba' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'nba'
+  
+[0m16:51:01.969515 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m16:51:01.972032 [debug] [ThreadPool]: On list_nba_main: ROLLBACK
+[0m16:51:01.973091 [debug] [ThreadPool]: On list_nba_main: Close
+[0m16:51:01.975174 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'fff1c83b-2384-43f8-8f37-21076fb1dd98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1138174d0>]}
+[0m16:51:01.976236 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:51:01.977156 [debug] [MainThread]: On master: BEGIN
+[0m16:51:01.978043 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:51:01.979100 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m16:51:01.979990 [debug] [MainThread]: On master: COMMIT
+[0m16:51:01.980856 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:51:01.981705 [debug] [MainThread]: On master: COMMIT
+[0m16:51:01.982664 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m16:51:01.983661 [debug] [MainThread]: On master: Close
+[0m16:51:01.987316 [debug] [Thread-3 (]: Began running node model.nba_toy_dbt.stg_nba__team_games
+[0m16:51:01.988323 [debug] [Thread-1 (]: Began running node model.nba_toy_dbt.stg_nba__player_games
+[0m16:51:01.989443 [info ] [Thread-3 (]: 3 of 25 START sql view model main.stg_nba__team_games .......................... [RUN]
+[0m16:51:01.990428 [debug] [Thread-2 (]: Began running node model.nba_toy_dbt.stg_nba__schedule_games
+[0m16:51:01.991422 [info ] [Thread-1 (]: 1 of 25 START sql view model main.stg_nba__player_games ........................ [RUN]
+[0m16:51:01.992509 [debug] [Thread-3 (]: Acquiring new duckdb connection 'model.nba_toy_dbt.stg_nba__team_games'
+[0m16:51:01.993545 [info ] [Thread-2 (]: 2 of 25 START sql view model main.stg_nba__schedule_games ...................... [RUN]
+[0m16:51:01.994566 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_nba_main, now model.nba_toy_dbt.stg_nba__player_games)
+[0m16:51:01.995541 [debug] [Thread-3 (]: Began compiling node model.nba_toy_dbt.stg_nba__team_games
+[0m16:51:01.996707 [debug] [Thread-2 (]: Acquiring new duckdb connection 'model.nba_toy_dbt.stg_nba__schedule_games'
+[0m16:51:01.997648 [debug] [Thread-1 (]: Began compiling node model.nba_toy_dbt.stg_nba__player_games
+[0m16:51:02.003457 [debug] [Thread-3 (]: Writing injected SQL for node "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:51:02.004487 [debug] [Thread-2 (]: Began compiling node model.nba_toy_dbt.stg_nba__schedule_games
+[0m16:51:02.005877 [debug] [Thread-1 (]: Writing injected SQL for node "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:51:02.007392 [debug] [Thread-2 (]: Writing injected SQL for node "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:51:02.008804 [debug] [Thread-3 (]: Began executing node model.nba_toy_dbt.stg_nba__team_games
+[0m16:51:02.022398 [debug] [Thread-1 (]: Began executing node model.nba_toy_dbt.stg_nba__player_games
+[0m16:51:02.023502 [debug] [Thread-2 (]: Began executing node model.nba_toy_dbt.stg_nba__schedule_games
+[0m16:51:02.040708 [debug] [Thread-1 (]: Writing runtime sql for node "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:51:02.043813 [debug] [Thread-3 (]: Writing runtime sql for node "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:51:02.047136 [debug] [Thread-2 (]: Writing runtime sql for node "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:51:02.048842 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:51:02.049905 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:51:02.050865 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: BEGIN
+[0m16:51:02.051804 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:51:02.052715 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: BEGIN
+[0m16:51:02.053610 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m16:51:02.054518 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: BEGIN
+[0m16:51:02.055414 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:51:02.056459 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:51:02.057481 [debug] [Thread-3 (]: SQL status: OK in 0.004 seconds
+[0m16:51:02.058571 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m16:51:02.059554 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:51:02.060564 [debug] [Thread-2 (]: SQL status: OK in 0.004 seconds
+[0m16:51:02.061496 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:51:02.062507 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__team_games"} */
+
+  
+  create view "nba"."main"."stg_nba__team_games__dbt_tmp" as (
+    with source as (
+
+    select *
+    from read_csv_auto(
+        'data/raw/team_games_2425.csv',
+        header = true,
+        all_varchar = true
+    )
+
+),
+
+renamed as (
+
+    select
+        trim(SEASON_ID) as season_id,
+        trim(TEAM_ID) as team_id,
+        trim(TEAM_ABBREVIATION) as team_abbreviation,
+        trim(TEAM_NAME) as team_name,
+        trim(GAME_ID) as game_id,
+        cast(GAME_DATE as date) as game_date,
+        trim(MATCHUP) as matchup,
+        trim(WL) as game_result,
+        cast(MIN as integer) as minutes_played,
+        cast(PTS as integer) as points,
+        cast(FGM as integer) as field_goals_made,
+        cast(FGA as integer) as field_goals_attempted,
+        cast(FG_PCT as double) as field_goal_percentage,
+        cast(FG3M as integer) as three_pointers_made,
+        cast(FG3A as integer) as three_pointers_attempted,
+        cast(FG3_PCT as double) as three_point_percentage,
+        cast(FTM as integer) as free_throws_made,
+        cast(FTA as integer) as free_throws_attempted,
+        cast(FT_PCT as double) as free_throw_percentage,
+        cast(OREB as integer) as offensive_rebounds,
+        cast(DREB as integer) as defensive_rebounds,
+        cast(REB as integer) as rebounds,
+        cast(AST as integer) as assists,
+        cast(STL as integer) as steals,
+        cast(BLK as integer) as blocks,
+        cast(TOV as integer) as turnovers,
+        cast(PF as integer) as personal_fouls,
+        cast(PLUS_MINUS as double) as plus_minus
+    from source
+
+)
+
+select * from renamed
+  );
+
+[0m16:51:02.063520 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:51:02.064566 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__player_games"} */
+
+  
+  create view "nba"."main"."stg_nba__player_games__dbt_tmp" as (
+    with source as (
+
+    select *
+    from read_csv_auto(
+        'data/raw/player_games_2425.csv',
+        header = true,
+        all_varchar = true
+    )
+
+),
+
+renamed as (
+
+    select
+        trim(SEASON_YEAR) as season_year,
+        trim(PLAYER_ID) as player_id,
+        trim(PLAYER_NAME) as player_name,
+        trim(TEAM_ID) as team_id,
+        trim(TEAM_ABBREVIATION) as team_abbreviation,
+        trim(TEAM_NAME) as team_name,
+        trim(GAME_ID) as game_id,
+        cast(GAME_DATE as date) as game_date,
+        trim(MATCHUP) as matchup,
+        trim(WL) as game_result,
+        cast(MIN as double) as minutes_played,
+        cast(split_part(MIN_SEC, ':', 1) as integer) * 60
+            + cast(split_part(MIN_SEC, ':', 2) as integer) as seconds_played,
+        cast(FGM as integer) as field_goals_made,
+        cast(FGA as integer) as field_goals_attempted,
+        cast(FG_PCT as double) as field_goal_percentage,
+        cast(FG3M as integer) as three_pointers_made,
+        cast(FG3A as integer) as three_pointers_attempted,
+        cast(FG3_PCT as double) as three_point_percentage,
+        cast(FTM as integer) as free_throws_made,
+        cast(FTA as integer) as free_throws_attempted,
+        cast(FT_PCT as double) as free_throw_percentage,
+        cast(OREB as integer) as offensive_rebounds,
+        cast(DREB as integer) as defensive_rebounds,
+        cast(REB as integer) as rebounds,
+        cast(AST as integer) as assists,
+        cast(TOV as integer) as turnovers,
+        cast(STL as integer) as steals,
+        cast(BLK as integer) as blocks,
+        cast(BLKA as integer) as blocked_attempts,
+        cast(PF as integer) as personal_fouls,
+        cast(PFD as integer) as personal_fouls_drawn,
+        cast(PTS as integer) as points,
+        cast(PLUS_MINUS as integer) as plus_minus,
+        cast(NBA_FANTASY_PTS as double) as nba_fantasy_points,
+        cast(DD2 as boolean) as is_double_double,
+        cast(TD3 as boolean) as is_triple_double,
+        cast(AVAILABLE_FLAG as boolean) as is_available
+    from source
+
+)
+
+select * from renamed
+  );
+
+[0m16:51:02.065971 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__schedule_games"} */
+
+  
+  create view "nba"."main"."stg_nba__schedule_games__dbt_tmp" as (
+    with source as (
+
+    select *
+    from read_json_auto('data/raw/scheduleLeagueV2_2025-04-24.json')
+
+),
+
+date_groups as (
+
+    select
+        meta,
+        leagueSchedule,
+        unnest(leagueSchedule.gameDates) as date_group
+    from source
+
+),
+
+games as (
+
+    select
+        meta,
+        leagueSchedule,
+        unnest(date_group.games) as game
+    from date_groups
+
+),
+
+flattened as (
+
+    select
+        trim(leagueSchedule.leagueId) as league_id,
+        trim(leagueSchedule.seasonYear) as season_year,
+        trim(game.gameId) as game_id,
+        trim(game.gameCode) as game_code,
+        game.gameSequence as game_sequence,
+        game.gameStatus as game_status,
+        trim(game.gameStatusText) as game_status_text,
+        cast(game.gameDateUTC as date) as game_date_utc,
+        game.gameDateTimeUTC as game_datetime_utc,
+        game.gameDateTimeEst as game_datetime_eastern_source,
+        trim(game.day) as day_name,
+        game.weekNumber as week_number,
+        nullif(trim(game.weekName), '') as week_name,
+        cast(lower(game.ifNecessary) as boolean) as is_if_necessary,
+        nullif(trim(game.seriesGameNumber), '') as series_game_number,
+        nullif(trim(game.gameLabel), '') as game_label,
+        nullif(trim(game.gameSubLabel), '') as game_sub_label,
+        nullif(trim(game.gameSubtype), '') as game_subtype,
+        nullif(trim(game.seriesText), '') as series_text,
+        nullif(trim(game.arenaName), '') as arena_name,
+        nullif(trim(game.arenaCity), '') as arena_city,
+        nullif(trim(game.arenaState), '') as arena_state,
+        nullif(trim(game.postponedStatus), '') as postponed_status,
+        game.isNeutral as is_neutral,
+        cast(game.homeTeam.teamId as varchar) as home_team_id,
+        trim(game.homeTeam.teamTricode) as home_team_abbreviation,
+        trim(game.homeTeam.teamName) as home_team_name,
+        trim(game.homeTeam.teamCity) as home_team_city,
+        game.homeTeam.score as home_team_score,
+        game.homeTeam.wins as home_team_wins,
+        game.homeTeam.losses as home_team_losses,
+        game.homeTeam.seed as home_team_seed,
+        cast(game.awayTeam.teamId as varchar) as away_team_id,
+        trim(game.awayTeam.teamTricode) as away_team_abbreviation,
+        trim(game.awayTeam.teamName) as away_team_name,
+        trim(game.awayTeam.teamCity) as away_team_city,
+        game.awayTeam.score as away_team_score,
+        game.awayTeam.wins as away_team_wins,
+        game.awayTeam.losses as away_team_losses,
+        game.awayTeam.seed as away_team_seed,
+        meta.time as source_extracted_at
+    from games
+
+)
+
+select * from flattened
+  );
+
+[0m16:51:02.150216 [debug] [Thread-3 (]: SQL status: OK in 0.084 seconds
+[0m16:51:02.157316 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:51:02.158571 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__team_games"} */
+alter view "nba"."main"."stg_nba__team_games" rename to "stg_nba__team_games__dbt_backup"
+[0m16:51:02.161140 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m16:51:02.164758 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:51:02.165845 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__team_games"} */
+alter view "nba"."main"."stg_nba__team_games__dbt_tmp" rename to "stg_nba__team_games"
+[0m16:51:02.167508 [debug] [Thread-3 (]: SQL status: OK in 0.000 seconds
+[0m16:51:02.182673 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: COMMIT
+[0m16:51:02.183924 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:51:02.184990 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: COMMIT
+[0m16:51:02.187153 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m16:51:02.193204 [debug] [Thread-3 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__team_games"
+[0m16:51:02.194587 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__team_games"} */
+
+      drop view if exists "nba"."main"."stg_nba__team_games__dbt_backup" cascade
+    
+[0m16:51:02.196559 [debug] [Thread-3 (]: SQL status: OK in 0.001 seconds
+[0m16:51:02.201056 [debug] [Thread-3 (]: On model.nba_toy_dbt.stg_nba__team_games: Close
+[0m16:51:02.204207 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'fff1c83b-2384-43f8-8f37-21076fb1dd98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x113c61980>]}
+[0m16:51:02.205842 [info ] [Thread-3 (]: 3 of 25 OK created sql view model main.stg_nba__team_games ..................... [[32mOK[0m in 0.21s]
+[0m16:51:02.207927 [debug] [Thread-3 (]: Finished running node model.nba_toy_dbt.stg_nba__team_games
+[0m16:51:02.209526 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a
+[0m16:51:02.210846 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.assert_team_games_balanced
+[0m16:51:02.212115 [info ] [Thread-4 (]: 4 of 25 START test accepted_values_stg_nba__team_games_game_result__W__L ....... [RUN]
+[0m16:51:02.213430 [info ] [Thread-3 (]: 5 of 25 START test assert_team_games_balanced .................................. [RUN]
+[0m16:51:02.214867 [debug] [Thread-4 (]: Acquiring new duckdb connection 'test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a'
+[0m16:51:02.216191 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.nba_toy_dbt.stg_nba__team_games, now test.nba_toy_dbt.assert_team_games_balanced)
+[0m16:51:02.217436 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a
+[0m16:51:02.218859 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.assert_team_games_balanced
+[0m16:51:02.239349 [debug] [Thread-2 (]: SQL status: OK in 0.172 seconds
+[0m16:51:02.242735 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_team_games_balanced"
+[0m16:51:02.256884 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:51:02.252615 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"
+[0m16:51:02.259171 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__schedule_games"} */
+alter view "nba"."main"."stg_nba__schedule_games" rename to "stg_nba__schedule_games__dbt_backup"
+[0m16:51:02.260685 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.assert_team_games_balanced
+[0m16:51:02.262824 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a
+[0m16:51:02.270748 [debug] [Thread-2 (]: SQL status: OK in 0.008 seconds
+[0m16:51:02.315386 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_team_games_balanced"
+[0m16:51:02.312951 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"
+[0m16:51:02.318509 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:51:02.320243 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__schedule_games"} */
+alter view "nba"."main"."stg_nba__schedule_games__dbt_tmp" rename to "stg_nba__schedule_games"
+[0m16:51:02.322211 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_balanced"
+[0m16:51:02.323796 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"
+[0m16:51:02.325204 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_team_games_balanced: BEGIN
+[0m16:51:02.326797 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a: BEGIN
+[0m16:51:02.328561 [debug] [Thread-2 (]: SQL status: OK in 0.007 seconds
+[0m16:51:02.330318 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:51:02.332065 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m16:51:02.337812 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: COMMIT
+[0m16:51:02.339756 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:51:02.341240 [debug] [Thread-3 (]: SQL status: OK in 0.011 seconds
+[0m16:51:02.342664 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: COMMIT
+[0m16:51:02.344089 [debug] [Thread-4 (]: SQL status: OK in 0.012 seconds
+[0m16:51:02.345472 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_balanced"
+[0m16:51:02.347010 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"
+[0m16:51:02.348533 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m16:51:02.349960 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_team_games_balanced: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_team_games_balanced"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select game_id
+from "nba"."main"."stg_nba__team_games"
+group by 1
+having count(*) != 2
+    or count(*) filter (where game_result = 'W') != 1
+    or count(*) filter (where game_result = 'L') != 1
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.351491 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        game_result as value_field,
+        count(*) as n_records
+
+    from "nba"."main"."stg_nba__team_games"
+    group by game_result
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'W','L'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.355056 [debug] [Thread-2 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__schedule_games"
+[0m16:51:02.357128 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__schedule_games"} */
+
+      drop view if exists "nba"."main"."stg_nba__schedule_games__dbt_backup" cascade
+    
+[0m16:51:02.359437 [debug] [Thread-2 (]: SQL status: OK in 0.000 seconds
+[0m16:51:02.362855 [debug] [Thread-2 (]: On model.nba_toy_dbt.stg_nba__schedule_games: Close
+[0m16:51:02.365363 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'fff1c83b-2384-43f8-8f37-21076fb1dd98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x11382e510>]}
+[0m16:51:02.367630 [info ] [Thread-2 (]: 2 of 25 OK created sql view model main.stg_nba__schedule_games ................. [[32mOK[0m in 0.37s]
+[0m16:51:02.370451 [debug] [Thread-2 (]: Finished running node model.nba_toy_dbt.stg_nba__schedule_games
+[0m16:51:02.372248 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.assert_team_games_box_score_consistency
+[0m16:51:02.374130 [info ] [Thread-2 (]: 6 of 25 START test assert_team_games_box_score_consistency ..................... [RUN]
+[0m16:51:02.376461 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.nba_toy_dbt.stg_nba__schedule_games, now test.nba_toy_dbt.assert_team_games_box_score_consistency)
+[0m16:51:02.378393 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.assert_team_games_box_score_consistency
+[0m16:51:02.382864 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_team_games_box_score_consistency"
+[0m16:51:02.385426 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.assert_team_games_box_score_consistency
+[0m16:51:02.389685 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_team_games_box_score_consistency"
+[0m16:51:02.391947 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_box_score_consistency"
+[0m16:51:02.393652 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_team_games_box_score_consistency: BEGIN
+[0m16:51:02.395303 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:51:02.397321 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m16:51:02.399072 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_box_score_consistency"
+[0m16:51:02.401055 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_team_games_box_score_consistency: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_team_games_box_score_consistency"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select *
+from "nba"."main"."stg_nba__team_games"
+where field_goals_made > field_goals_attempted
+   or three_pointers_made > three_pointers_attempted
+   or free_throws_made > free_throws_attempted
+   or rebounds != offensive_rebounds + defensive_rebounds
+   or minutes_played < 0
+   or field_goal_percentage not between 0 and 1
+   or three_point_percentage not between 0 and 1
+   or free_throw_percentage not between 0 and 1
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.486726 [debug] [Thread-4 (]: SQL status: OK in 0.130 seconds
+[0m16:51:02.495829 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a: ROLLBACK
+[0m16:51:02.497979 [debug] [Thread-3 (]: SQL status: OK in 0.141 seconds
+[0m16:51:02.499812 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a: Close
+[0m16:51:02.502047 [info ] [Thread-4 (]: 4 of 25 PASS accepted_values_stg_nba__team_games_game_result__W__L ............. [[32mPASS[0m in 0.29s]
+[0m16:51:02.506891 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_team_games_balanced: ROLLBACK
+[0m16:51:02.509826 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a
+[0m16:51:02.511890 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.assert_team_games_unique_grain
+[0m16:51:02.513761 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_team_games_balanced: Close
+[0m16:51:02.515550 [info ] [Thread-4 (]: 7 of 25 START test assert_team_games_unique_grain .............................. [RUN]
+[0m16:51:02.517699 [info ] [Thread-3 (]: 5 of 25 PASS assert_team_games_balanced ........................................ [[32mPASS[0m in 0.30s]
+[0m16:51:02.519547 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.accepted_values_stg_nba__team_games_game_result__W__L.def361ad5a, now test.nba_toy_dbt.assert_team_games_unique_grain)
+[0m16:51:02.522521 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.assert_team_games_balanced
+[0m16:51:02.524369 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.assert_team_games_unique_grain
+[0m16:51:02.526238 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b
+[0m16:51:02.530431 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_team_games_unique_grain"
+[0m16:51:02.532349 [info ] [Thread-3 (]: 8 of 25 START test not_null_stg_nba__team_games_game_date ...................... [RUN]
+[0m16:51:02.534506 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_team_games_balanced, now test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b)
+[0m16:51:02.536318 [debug] [Thread-2 (]: SQL status: OK in 0.133 seconds
+[0m16:51:02.538111 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b
+[0m16:51:02.539974 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.assert_team_games_unique_grain
+[0m16:51:02.548916 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_team_games_box_score_consistency: ROLLBACK
+[0m16:51:02.558667 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_team_games_unique_grain"
+[0m16:51:02.562210 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"
+[0m16:51:02.564216 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_team_games_box_score_consistency: Close
+[0m16:51:02.566115 [info ] [Thread-2 (]: 6 of 25 PASS assert_team_games_box_score_consistency ........................... [[32mPASS[0m in 0.19s]
+[0m16:51:02.568464 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.assert_team_games_box_score_consistency
+[0m16:51:02.569916 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88
+[0m16:51:02.571417 [info ] [Thread-2 (]: 9 of 25 START test not_null_stg_nba__team_games_game_id ........................ [RUN]
+[0m16:51:02.573148 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_team_games_box_score_consistency, now test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88)
+[0m16:51:02.574621 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b
+[0m16:51:02.576232 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_unique_grain"
+[0m16:51:02.577763 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88
+[0m16:51:02.581555 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"
+[0m16:51:02.583134 [debug] [Thread-4 (]: On test.nba_toy_dbt.assert_team_games_unique_grain: BEGIN
+[0m16:51:02.593224 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"
+[0m16:51:02.594654 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:51:02.596543 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"
+[0m16:51:02.597848 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b: BEGIN
+[0m16:51:02.599104 [debug] [Thread-4 (]: SQL status: OK in 0.004 seconds
+[0m16:51:02.600367 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88
+[0m16:51:02.601541 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:51:02.602738 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.assert_team_games_unique_grain"
+[0m16:51:02.605774 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"
+[0m16:51:02.607192 [debug] [Thread-1 (]: SQL status: OK in 0.540 seconds
+[0m16:51:02.608449 [debug] [Thread-4 (]: On test.nba_toy_dbt.assert_team_games_unique_grain: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_team_games_unique_grain"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select team_id, game_id
+from "nba"."main"."stg_nba__team_games"
+group by 1, 2
+having count(*) > 1
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.609669 [debug] [Thread-3 (]: SQL status: OK in 0.008 seconds
+[0m16:51:02.613619 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:51:02.615139 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"
+[0m16:51:02.616734 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__player_games"} */
+alter view "nba"."main"."stg_nba__player_games" rename to "stg_nba__player_games__dbt_backup"
+[0m16:51:02.618327 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"
+[0m16:51:02.619821 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_date
+from "nba"."main"."stg_nba__team_games"
+where game_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.621342 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88: BEGIN
+[0m16:51:02.622930 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m16:51:02.624471 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:51:02.628473 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:51:02.629958 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__player_games"} */
+alter view "nba"."main"."stg_nba__player_games__dbt_tmp" rename to "stg_nba__player_games"
+[0m16:51:02.631295 [debug] [Thread-2 (]: SQL status: OK in 0.007 seconds
+[0m16:51:02.632510 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"
+[0m16:51:02.633726 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m16:51:02.634956 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_id
+from "nba"."main"."stg_nba__team_games"
+where game_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.638322 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: COMMIT
+[0m16:51:02.639960 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:51:02.641179 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: COMMIT
+[0m16:51:02.642914 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m16:51:02.645981 [debug] [Thread-1 (]: Using duckdb connection "model.nba_toy_dbt.stg_nba__player_games"
+[0m16:51:02.647271 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "model.nba_toy_dbt.stg_nba__player_games"} */
+
+      drop view if exists "nba"."main"."stg_nba__player_games__dbt_backup" cascade
+    
+[0m16:51:02.648970 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m16:51:02.651685 [debug] [Thread-1 (]: On model.nba_toy_dbt.stg_nba__player_games: Close
+[0m16:51:02.653119 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'fff1c83b-2384-43f8-8f37-21076fb1dd98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x113832c50>]}
+[0m16:51:02.654602 [info ] [Thread-1 (]: 1 of 25 OK created sql view model main.stg_nba__player_games ................... [[32mOK[0m in 0.66s]
+[0m16:51:02.656564 [debug] [Thread-1 (]: Finished running node model.nba_toy_dbt.stg_nba__player_games
+[0m16:51:02.657799 [debug] [Thread-1 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a
+[0m16:51:02.659116 [info ] [Thread-1 (]: 10 of 25 START test not_null_stg_nba__team_games_season_id ..................... [RUN]
+[0m16:51:02.660541 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nba_toy_dbt.stg_nba__player_games, now test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a)
+[0m16:51:02.661787 [debug] [Thread-1 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a
+[0m16:51:02.670678 [debug] [Thread-1 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"
+[0m16:51:02.672291 [debug] [Thread-1 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a
+[0m16:51:02.675551 [debug] [Thread-1 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"
+[0m16:51:02.677558 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"
+[0m16:51:02.678779 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a: BEGIN
+[0m16:51:02.679979 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:51:02.681419 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m16:51:02.682597 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"
+[0m16:51:02.684045 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select season_id
+from "nba"."main"."stg_nba__team_games"
+where season_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.710527 [debug] [Thread-4 (]: SQL status: OK in 0.095 seconds
+[0m16:51:02.714747 [debug] [Thread-4 (]: On test.nba_toy_dbt.assert_team_games_unique_grain: ROLLBACK
+[0m16:51:02.716564 [debug] [Thread-4 (]: On test.nba_toy_dbt.assert_team_games_unique_grain: Close
+[0m16:51:02.718061 [debug] [Thread-3 (]: SQL status: OK in 0.095 seconds
+[0m16:51:02.719901 [info ] [Thread-4 (]: 7 of 25 PASS assert_team_games_unique_grain .................................... [[32mPASS[0m in 0.20s]
+[0m16:51:02.722450 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.assert_team_games_unique_grain
+[0m16:51:02.725897 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b: ROLLBACK
+[0m16:51:02.727369 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b
+[0m16:51:02.728836 [info ] [Thread-4 (]: 11 of 25 START test not_null_stg_nba__team_games_team_id ....................... [RUN]
+[0m16:51:02.730381 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_team_games_unique_grain, now test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b)
+[0m16:51:02.731610 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b
+[0m16:51:02.739435 [debug] [Thread-2 (]: SQL status: OK in 0.100 seconds
+[0m16:51:02.740945 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b: Close
+[0m16:51:02.742993 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"
+[0m16:51:02.744859 [info ] [Thread-3 (]: 8 of 25 PASS not_null_stg_nba__team_games_game_date ............................ [[32mPASS[0m in 0.21s]
+[0m16:51:02.748566 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88: ROLLBACK
+[0m16:51:02.750986 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b
+[0m16:51:02.752532 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e
+[0m16:51:02.753998 [info ] [Thread-3 (]: 12 of 25 START test accepted_values_stg_nba__schedule_games_game_status__1__2__3  [RUN]
+[0m16:51:02.755290 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b
+[0m16:51:02.756585 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88: Close
+[0m16:51:02.757939 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__team_games_game_date.d8ffe6977b, now test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e)
+[0m16:51:02.760972 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"
+[0m16:51:02.762463 [info ] [Thread-2 (]: 9 of 25 PASS not_null_stg_nba__team_games_game_id .............................. [[32mPASS[0m in 0.19s]
+[0m16:51:02.763702 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e
+[0m16:51:02.765780 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88
+[0m16:51:02.774742 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"
+[0m16:51:02.776208 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.assert_schedule_games_valid
+[0m16:51:02.777617 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"
+[0m16:51:02.779029 [debug] [Thread-1 (]: SQL status: OK in 0.094 seconds
+[0m16:51:02.781044 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b: BEGIN
+[0m16:51:02.780312 [info ] [Thread-2 (]: 13 of 25 START test assert_schedule_games_valid ................................ [RUN]
+[0m16:51:02.783121 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e
+[0m16:51:02.784342 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:51:02.787346 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a: ROLLBACK
+[0m16:51:02.788691 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__team_games_game_id.6bc0acce88, now test.nba_toy_dbt.assert_schedule_games_valid)
+[0m16:51:02.791777 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"
+[0m16:51:02.793313 [debug] [Thread-4 (]: SQL status: OK in 0.009 seconds
+[0m16:51:02.794567 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a: Close
+[0m16:51:02.795776 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.assert_schedule_games_valid
+[0m16:51:02.797126 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"
+[0m16:51:02.798795 [info ] [Thread-1 (]: 10 of 25 PASS not_null_stg_nba__team_games_season_id ........................... [[32mPASS[0m in 0.14s]
+[0m16:51:02.801659 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_schedule_games_valid"
+[0m16:51:02.802985 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"
+[0m16:51:02.804277 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select team_id
+from "nba"."main"."stg_nba__team_games"
+where team_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.806303 [debug] [Thread-1 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a
+[0m16:51:02.807626 [debug] [Thread-3 (]: On test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e: BEGIN
+[0m16:51:02.809081 [debug] [Thread-1 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf
+[0m16:51:02.810327 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.assert_schedule_games_valid
+[0m16:51:02.811577 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:51:02.812719 [info ] [Thread-1 (]: 14 of 25 START test not_null_stg_nba__schedule_games_game_id ................... [RUN]
+[0m16:51:02.815423 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_schedule_games_valid"
+[0m16:51:02.816737 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__team_games_season_id.5b1ba07e6a, now test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf)
+[0m16:51:02.817875 [debug] [Thread-3 (]: SQL status: OK in 0.006 seconds
+[0m16:51:02.818948 [debug] [Thread-1 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf
+[0m16:51:02.820054 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"
+[0m16:51:02.827555 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_schedule_games_valid"
+[0m16:51:02.829029 [debug] [Thread-1 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"
+[0m16:51:02.830150 [debug] [Thread-3 (]: On test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        game_status as value_field,
+        count(*) as n_records
+
+    from "nba"."main"."stg_nba__schedule_games"
+    group by game_status
+
+)
+
+select *
+from all_values
+where value_field not in (
+    '1','2','3'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.831257 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_schedule_games_valid: BEGIN
+[0m16:51:02.833032 [debug] [Thread-1 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf
+[0m16:51:02.834746 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:51:02.838785 [debug] [Thread-1 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"
+[0m16:51:02.840340 [debug] [Thread-2 (]: SQL status: OK in 0.006 seconds
+[0m16:51:02.841465 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.assert_schedule_games_valid"
+[0m16:51:02.842718 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_schedule_games_valid: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_schedule_games_valid"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select *
+from "nba"."main"."stg_nba__schedule_games"
+where home_team_id = away_team_id
+   or game_datetime_utc is null
+   or (
+       game_status = 3
+       and (home_team_score is null or away_team_score is null)
+   )
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.843969 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"
+[0m16:51:02.845400 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf: BEGIN
+[0m16:51:02.847352 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:51:02.848940 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m16:51:02.850286 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"
+[0m16:51:02.851551 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_id
+from "nba"."main"."stg_nba__schedule_games"
+where game_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:02.899592 [debug] [Thread-4 (]: SQL status: OK in 0.091 seconds
+[0m16:51:02.903266 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b: ROLLBACK
+[0m16:51:02.904786 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b: Close
+[0m16:51:02.906334 [info ] [Thread-4 (]: 11 of 25 PASS not_null_stg_nba__team_games_team_id ............................. [[32mPASS[0m in 0.18s]
+[0m16:51:02.908324 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b
+[0m16:51:02.909718 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2
+[0m16:51:02.911201 [info ] [Thread-4 (]: 15 of 25 START test not_null_stg_nba__schedule_games_game_status ............... [RUN]
+[0m16:51:02.912898 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__team_games_team_id.9c61f30f9b, now test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2)
+[0m16:51:02.914305 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2
+[0m16:51:02.923924 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"
+[0m16:51:02.925867 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2
+[0m16:51:02.929313 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"
+[0m16:51:02.931447 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"
+[0m16:51:02.933028 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2: BEGIN
+[0m16:51:02.934425 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:51:02.936692 [debug] [Thread-4 (]: SQL status: OK in 0.002 seconds
+[0m16:51:02.938601 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"
+[0m16:51:02.940516 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_status
+from "nba"."main"."stg_nba__schedule_games"
+where game_status is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:03.123741 [debug] [Thread-3 (]: SQL status: OK in 0.291 seconds
+[0m16:51:03.128199 [debug] [Thread-3 (]: On test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e: ROLLBACK
+[0m16:51:03.130425 [debug] [Thread-1 (]: SQL status: OK in 0.278 seconds
+[0m16:51:03.132192 [debug] [Thread-2 (]: SQL status: OK in 0.287 seconds
+[0m16:51:03.133966 [debug] [Thread-3 (]: On test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e: Close
+[0m16:51:03.136688 [info ] [Thread-3 (]: 12 of 25 PASS accepted_values_stg_nba__schedule_games_game_status__1__2__3 ..... [[32mPASS[0m in 0.38s]
+[0m16:51:03.140404 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_schedule_games_valid: ROLLBACK
+[0m16:51:03.143684 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf: ROLLBACK
+[0m16:51:03.145976 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e
+[0m16:51:03.147953 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef
+[0m16:51:03.149640 [info ] [Thread-3 (]: 16 of 25 START test not_null_stg_nba__schedule_games_league_id ................. [RUN]
+[0m16:51:03.151687 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf: Close
+[0m16:51:03.153261 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.accepted_values_stg_nba__schedule_games_game_status__1__2__3.b62b50f56e, now test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef)
+[0m16:51:03.154878 [debug] [Thread-2 (]: On test.nba_toy_dbt.assert_schedule_games_valid: Close
+[0m16:51:03.156760 [info ] [Thread-1 (]: 14 of 25 PASS not_null_stg_nba__schedule_games_game_id ......................... [[32mPASS[0m in 0.34s]
+[0m16:51:03.158499 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef
+[0m16:51:03.161451 [debug] [Thread-1 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf
+[0m16:51:03.163238 [info ] [Thread-2 (]: 13 of 25 PASS assert_schedule_games_valid ...................................... [[32mPASS[0m in 0.37s]
+[0m16:51:03.172645 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"
+[0m16:51:03.174068 [debug] [Thread-1 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5
+[0m16:51:03.176126 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.assert_schedule_games_valid
+[0m16:51:03.177515 [info ] [Thread-1 (]: 17 of 25 START test not_null_stg_nba__schedule_games_season_year ............... [RUN]
+[0m16:51:03.179038 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288
+[0m16:51:03.180633 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_id.128e1455bf, now test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5)
+[0m16:51:03.183114 [debug] [Thread-1 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5
+[0m16:51:03.184419 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef
+[0m16:51:03.182233 [info ] [Thread-2 (]: 18 of 25 START test unique_stg_nba__schedule_games_game_id ..................... [RUN]
+[0m16:51:03.194026 [debug] [Thread-1 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"
+[0m16:51:03.197336 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"
+[0m16:51:03.198818 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_schedule_games_valid, now test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288)
+[0m16:51:03.200445 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288
+[0m16:51:03.211608 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"
+[0m16:51:03.213429 [debug] [Thread-4 (]: SQL status: OK in 0.271 seconds
+[0m16:51:03.214892 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"
+[0m16:51:03.216272 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef: BEGIN
+[0m16:51:03.217528 [debug] [Thread-1 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5
+[0m16:51:03.218850 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:51:03.221938 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2: ROLLBACK
+[0m16:51:03.223225 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288
+[0m16:51:03.226191 [debug] [Thread-1 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"
+[0m16:51:03.228954 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"
+[0m16:51:03.230097 [debug] [Thread-3 (]: SQL status: OK in 0.011 seconds
+[0m16:51:03.231182 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2: Close
+[0m16:51:03.232354 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"
+[0m16:51:03.233717 [info ] [Thread-4 (]: 15 of 25 PASS not_null_stg_nba__schedule_games_game_status ..................... [[32mPASS[0m in 0.32s]
+[0m16:51:03.234910 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select league_id
+from "nba"."main"."stg_nba__schedule_games"
+where league_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:03.236024 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"
+[0m16:51:03.237692 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2
+[0m16:51:03.238760 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"
+[0m16:51:03.239951 [debug] [Thread-2 (]: On test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288: BEGIN
+[0m16:51:03.241195 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1
+[0m16:51:03.242381 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5: BEGIN
+[0m16:51:03.243563 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:51:03.244663 [info ] [Thread-4 (]: 19 of 25 START test accepted_values_stg_nba__player_games_game_result__W__L .... [RUN]
+[0m16:51:03.245731 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:51:03.247034 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__schedule_games_game_status.9a9562ebf2, now test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1)
+[0m16:51:03.248241 [debug] [Thread-2 (]: SQL status: OK in 0.005 seconds
+[0m16:51:03.249330 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1
+[0m16:51:03.250406 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m16:51:03.251432 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"
+[0m16:51:03.259533 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"
+[0m16:51:03.260787 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"
+[0m16:51:03.261906 [debug] [Thread-2 (]: On test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    game_id as unique_field,
+    count(*) as n_records
+
+from "nba"."main"."stg_nba__schedule_games"
+where game_id is not null
+group by game_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:03.263161 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select season_year
+from "nba"."main"."stg_nba__schedule_games"
+where season_year is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:03.264759 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1
+[0m16:51:03.268085 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"
+[0m16:51:03.273796 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"
+[0m16:51:03.275069 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1: BEGIN
+[0m16:51:03.276142 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:51:03.278744 [debug] [Thread-4 (]: SQL status: OK in 0.003 seconds
+[0m16:51:03.281140 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"
+[0m16:51:03.282316 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        game_result as value_field,
+        count(*) as n_records
+
+    from "nba"."main"."stg_nba__player_games"
+    group by game_result
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'W','L'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:03.481075 [debug] [Thread-3 (]: SQL status: OK in 0.241 seconds
+[0m16:51:03.488663 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef: ROLLBACK
+[0m16:51:03.493963 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef: Close
+[0m16:51:03.496969 [info ] [Thread-3 (]: 16 of 25 PASS not_null_stg_nba__schedule_games_league_id ....................... [[32mPASS[0m in 0.34s]
+[0m16:51:03.500141 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef
+[0m16:51:03.501996 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.assert_player_games_box_score_consistency
+[0m16:51:03.504169 [info ] [Thread-3 (]: 20 of 25 START test assert_player_games_box_score_consistency .................. [RUN]
+[0m16:51:03.506225 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__schedule_games_league_id.937c9886ef, now test.nba_toy_dbt.assert_player_games_box_score_consistency)
+[0m16:51:03.507911 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.assert_player_games_box_score_consistency
+[0m16:51:03.513825 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_player_games_box_score_consistency"
+[0m16:51:03.515980 [debug] [Thread-1 (]: SQL status: OK in 0.251 seconds
+[0m16:51:03.520953 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5: ROLLBACK
+[0m16:51:03.523005 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.assert_player_games_box_score_consistency
+[0m16:51:03.527509 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_player_games_box_score_consistency"
+[0m16:51:03.529417 [debug] [Thread-1 (]: On test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5: Close
+[0m16:51:03.531416 [info ] [Thread-1 (]: 17 of 25 PASS not_null_stg_nba__schedule_games_season_year ..................... [[32mPASS[0m in 0.35s]
+[0m16:51:03.534941 [debug] [Thread-1 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5
+[0m16:51:03.536670 [debug] [Thread-1 (]: Began running node test.nba_toy_dbt.assert_player_games_unique_grain
+[0m16:51:03.538797 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.assert_player_games_box_score_consistency"
+[0m16:51:03.540520 [info ] [Thread-1 (]: 21 of 25 START test assert_player_games_unique_grain ........................... [RUN]
+[0m16:51:03.542009 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_player_games_box_score_consistency: BEGIN
+[0m16:51:03.543435 [debug] [Thread-2 (]: SQL status: OK in 0.279 seconds
+[0m16:51:03.544952 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__schedule_games_season_year.6618eca1d5, now test.nba_toy_dbt.assert_player_games_unique_grain)
+[0m16:51:03.546428 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:51:03.548086 [debug] [Thread-1 (]: Began compiling node test.nba_toy_dbt.assert_player_games_unique_grain
+[0m16:51:03.551816 [debug] [Thread-2 (]: On test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288: ROLLBACK
+[0m16:51:03.555342 [debug] [Thread-1 (]: Writing injected SQL for node "test.nba_toy_dbt.assert_player_games_unique_grain"
+[0m16:51:03.556963 [debug] [Thread-3 (]: SQL status: OK in 0.011 seconds
+[0m16:51:03.558910 [debug] [Thread-2 (]: On test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288: Close
+[0m16:51:03.560428 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.assert_player_games_box_score_consistency"
+[0m16:51:03.563488 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_player_games_box_score_consistency: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_player_games_box_score_consistency"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select *
+from "nba"."main"."stg_nba__player_games"
+where field_goals_made > field_goals_attempted
+   or three_pointers_made > three_pointers_attempted
+   or free_throws_made > free_throws_attempted
+   or rebounds != offensive_rebounds + defensive_rebounds
+   or seconds_played < 0
+   or field_goal_percentage not between 0 and 1
+   or three_point_percentage not between 0 and 1
+   or free_throw_percentage not between 0 and 1
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:03.562521 [info ] [Thread-2 (]: 18 of 25 PASS unique_stg_nba__schedule_games_game_id ........................... [[32mPASS[0m in 0.36s]
+[0m16:51:03.566067 [debug] [Thread-1 (]: Began executing node test.nba_toy_dbt.assert_player_games_unique_grain
+[0m16:51:03.568626 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288
+[0m16:51:03.572288 [debug] [Thread-1 (]: Writing runtime sql for node "test.nba_toy_dbt.assert_player_games_unique_grain"
+[0m16:51:03.573850 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5
+[0m16:51:03.575666 [info ] [Thread-2 (]: 22 of 25 START test not_null_stg_nba__player_games_game_date ................... [RUN]
+[0m16:51:03.577392 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.unique_stg_nba__schedule_games_game_id.af1ee48288, now test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5)
+[0m16:51:03.578959 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5
+[0m16:51:03.580475 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.assert_player_games_unique_grain"
+[0m16:51:03.592268 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"
+[0m16:51:03.594183 [debug] [Thread-1 (]: On test.nba_toy_dbt.assert_player_games_unique_grain: BEGIN
+[0m16:51:03.596082 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:51:03.598179 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m16:51:03.599929 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5
+[0m16:51:03.601739 [debug] [Thread-1 (]: Using duckdb connection "test.nba_toy_dbt.assert_player_games_unique_grain"
+[0m16:51:03.605406 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"
+[0m16:51:03.606913 [debug] [Thread-1 (]: On test.nba_toy_dbt.assert_player_games_unique_grain: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.assert_player_games_unique_grain"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select player_id, game_id
+from "nba"."main"."stg_nba__player_games"
+group by 1, 2
+having count(*) > 1
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:03.609313 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"
+[0m16:51:03.610840 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5: BEGIN
+[0m16:51:03.612309 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:51:03.614653 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m16:51:03.617066 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"
+[0m16:51:03.618799 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_date
+from "nba"."main"."stg_nba__player_games"
+where game_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:03.963864 [debug] [Thread-4 (]: SQL status: OK in 0.680 seconds
+[0m16:51:03.970104 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1: ROLLBACK
+[0m16:51:03.972556 [debug] [Thread-4 (]: On test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1: Close
+[0m16:51:03.974834 [info ] [Thread-4 (]: 19 of 25 PASS accepted_values_stg_nba__player_games_game_result__W__L .......... [[32mPASS[0m in 0.73s]
+[0m16:51:03.977697 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1
+[0m16:51:03.979468 [debug] [Thread-4 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82
+[0m16:51:03.981259 [info ] [Thread-4 (]: 23 of 25 START test not_null_stg_nba__player_games_game_id ..................... [RUN]
+[0m16:51:03.983225 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.accepted_values_stg_nba__player_games_game_result__W__L.75cb47afe1, now test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82)
+[0m16:51:03.984948 [debug] [Thread-4 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82
+[0m16:51:03.997253 [debug] [Thread-4 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"
+[0m16:51:04.001398 [debug] [Thread-4 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82
+[0m16:51:04.006743 [debug] [Thread-4 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"
+[0m16:51:04.009052 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"
+[0m16:51:04.010779 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82: BEGIN
+[0m16:51:04.012476 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m16:51:04.014523 [debug] [Thread-4 (]: SQL status: OK in 0.002 seconds
+[0m16:51:04.016267 [debug] [Thread-4 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"
+[0m16:51:04.018046 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select game_id
+from "nba"."main"."stg_nba__player_games"
+where game_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:04.314913 [debug] [Thread-3 (]: SQL status: OK in 0.749 seconds
+[0m16:51:04.320654 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_player_games_box_score_consistency: ROLLBACK
+[0m16:51:04.322921 [debug] [Thread-3 (]: On test.nba_toy_dbt.assert_player_games_box_score_consistency: Close
+[0m16:51:04.325115 [info ] [Thread-3 (]: 20 of 25 PASS assert_player_games_box_score_consistency ........................ [[32mPASS[0m in 0.82s]
+[0m16:51:04.328396 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.assert_player_games_box_score_consistency
+[0m16:51:04.330119 [debug] [Thread-3 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed
+[0m16:51:04.331842 [info ] [Thread-3 (]: 24 of 25 START test not_null_stg_nba__player_games_player_id ................... [RUN]
+[0m16:51:04.333814 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.assert_player_games_box_score_consistency, now test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed)
+[0m16:51:04.335502 [debug] [Thread-3 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed
+[0m16:51:04.349236 [debug] [Thread-3 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"
+[0m16:51:04.351772 [debug] [Thread-2 (]: SQL status: OK in 0.731 seconds
+[0m16:51:04.353723 [debug] [Thread-3 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed
+[0m16:51:04.355601 [debug] [Thread-1 (]: SQL status: OK in 0.747 seconds
+[0m16:51:04.360045 [debug] [Thread-3 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"
+[0m16:51:04.364295 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5: ROLLBACK
+[0m16:51:04.369290 [debug] [Thread-1 (]: On test.nba_toy_dbt.assert_player_games_unique_grain: ROLLBACK
+[0m16:51:04.371456 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"
+[0m16:51:04.373259 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed: BEGIN
+[0m16:51:04.375007 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5: Close
+[0m16:51:04.376933 [debug] [Thread-1 (]: On test.nba_toy_dbt.assert_player_games_unique_grain: Close
+[0m16:51:04.378629 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m16:51:04.380425 [info ] [Thread-2 (]: 22 of 25 PASS not_null_stg_nba__player_games_game_date ......................... [[32mPASS[0m in 0.80s]
+[0m16:51:04.382144 [info ] [Thread-1 (]: 21 of 25 PASS assert_player_games_unique_grain ................................. [[32mPASS[0m in 0.84s]
+[0m16:51:04.384692 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5
+[0m16:51:04.387009 [debug] [Thread-1 (]: Finished running node test.nba_toy_dbt.assert_player_games_unique_grain
+[0m16:51:04.388501 [debug] [Thread-2 (]: Began running node test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8
+[0m16:51:04.389905 [debug] [Thread-3 (]: SQL status: OK in 0.011 seconds
+[0m16:51:04.391439 [info ] [Thread-2 (]: 25 of 25 START test not_null_stg_nba__player_games_team_id ..................... [RUN]
+[0m16:51:04.392952 [debug] [Thread-3 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"
+[0m16:51:04.394486 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.nba_toy_dbt.not_null_stg_nba__player_games_game_date.fbf1d835c5, now test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8)
+[0m16:51:04.395948 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select player_id
+from "nba"."main"."stg_nba__player_games"
+where player_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:04.397386 [debug] [Thread-2 (]: Began compiling node test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8
+[0m16:51:04.408537 [debug] [Thread-2 (]: Writing injected SQL for node "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"
+[0m16:51:04.410632 [debug] [Thread-2 (]: Began executing node test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8
+[0m16:51:04.414113 [debug] [Thread-2 (]: Writing runtime sql for node "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"
+[0m16:51:04.415971 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"
+[0m16:51:04.417400 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8: BEGIN
+[0m16:51:04.418776 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m16:51:04.420497 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m16:51:04.421905 [debug] [Thread-2 (]: Using duckdb connection "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"
+[0m16:51:04.423324 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "nba_toy_dbt", "target_name": "dev", "node_id": "test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select team_id
+from "nba"."main"."stg_nba__player_games"
+where team_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:51:04.669108 [debug] [Thread-4 (]: SQL status: OK in 0.649 seconds
+[0m16:51:04.673300 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82: ROLLBACK
+[0m16:51:04.674979 [debug] [Thread-4 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82: Close
+[0m16:51:04.676723 [info ] [Thread-4 (]: 23 of 25 PASS not_null_stg_nba__player_games_game_id ........................... [[32mPASS[0m in 0.69s]
+[0m16:51:04.679031 [debug] [Thread-4 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82
+[0m16:51:04.932094 [debug] [Thread-3 (]: SQL status: OK in 0.533 seconds
+[0m16:51:04.935435 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed: ROLLBACK
+[0m16:51:04.936846 [debug] [Thread-3 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed: Close
+[0m16:51:04.938215 [info ] [Thread-3 (]: 24 of 25 PASS not_null_stg_nba__player_games_player_id ......................... [[32mPASS[0m in 0.60s]
+[0m16:51:04.940223 [debug] [Thread-3 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed
+[0m16:51:04.953465 [debug] [Thread-2 (]: SQL status: OK in 0.529 seconds
+[0m16:51:04.956672 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8: ROLLBACK
+[0m16:51:04.957919 [debug] [Thread-2 (]: On test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8: Close
+[0m16:51:04.959201 [info ] [Thread-2 (]: 25 of 25 PASS not_null_stg_nba__player_games_team_id ........................... [[32mPASS[0m in 0.56s]
+[0m16:51:04.960904 [debug] [Thread-2 (]: Finished running node test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8
+[0m16:51:04.962906 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:51:04.964030 [debug] [MainThread]: On master: BEGIN
+[0m16:51:04.965042 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:51:04.966198 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m16:51:04.967178 [debug] [MainThread]: On master: COMMIT
+[0m16:51:04.968170 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:51:04.969144 [debug] [MainThread]: On master: COMMIT
+[0m16:51:04.970197 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m16:51:04.971182 [debug] [MainThread]: On master: Close
+[0m16:51:04.972251 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:51:04.973240 [debug] [MainThread]: Connection 'test.nba_toy_dbt.assert_player_games_unique_grain' was properly closed.
+[0m16:51:04.974251 [debug] [MainThread]: Connection 'test.nba_toy_dbt.not_null_stg_nba__player_games_player_id.2f734920ed' was properly closed.
+[0m16:51:04.975196 [debug] [MainThread]: Connection 'test.nba_toy_dbt.not_null_stg_nba__player_games_team_id.410a6ec4a8' was properly closed.
+[0m16:51:04.976139 [debug] [MainThread]: Connection 'test.nba_toy_dbt.not_null_stg_nba__player_games_game_id.52dbfb0d82' was properly closed.
+[0m16:51:04.977172 [info ] [MainThread]: 
+[0m16:51:04.978178 [info ] [MainThread]: Finished running 22 data tests, 3 view models in 0 hours 0 minutes and 3.13 seconds (3.13s).
+[0m16:51:04.994310 [debug] [MainThread]: Command end result
+[0m16:51:05.059864 [debug] [MainThread]: Wrote artifact WritableManifest to /Users/brendan/nba_toy_dbt/target/manifest.json
+[0m16:51:05.063162 [debug] [MainThread]: Wrote artifact SemanticManifest to /Users/brendan/nba_toy_dbt/target/semantic_manifest.json
+[0m16:51:05.066002 [debug] [MainThread]: Wrote artifact OsiDocument to /Users/brendan/nba_toy_dbt/target/osi_document.json
+[0m16:51:05.074300 [debug] [MainThread]: Wrote artifact RunExecutionResult to /Users/brendan/nba_toy_dbt/target/run_results.json
+[0m16:51:05.075299 [info ] [MainThread]: 
+[0m16:51:05.076264 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:51:05.077154 [info ] [MainThread]: 
+[0m16:51:05.078060 [info ] [MainThread]: Done. PASS=25 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=25
+[0m16:51:05.080723 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": true, "command_wall_clock_time": 4.3385663, "process_in_blocks": "0", "process_kernel_time": 0.915382, "process_mem_max_rss": "462553088", "process_out_blocks": "0", "process_user_time": 11.266673}
+[0m16:51:05.082152 [debug] [MainThread]: Command `dbt build` succeeded at 16:51:05.081657 after 4.34 seconds
+[0m16:51:05.083088 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x113cc9b30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x113811fd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107685250>]}
+[0m16:51:05.084024 [debug] [MainThread]: Flushing usage events
+[0m16:51:05.094181 [debug] [MainThread]: An error was encountered while trying to flush usage events

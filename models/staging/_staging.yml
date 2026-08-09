@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_nba__player_games
+    description: One row per player appearance in an NBA game.
+    columns:
+      - name: player_id
+        data_tests:
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+      - name: team_id
+        data_tests:
+          - not_null
+      - name: game_date
+        data_tests:
+          - not_null
+      - name: game_result
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['W', 'L']
+
+  - name: stg_nba__team_games
+    description: One row per team in a completed game.
+    columns:
+      - name: season_id
+        data_tests:
+          - not_null
+      - name: team_id
+        data_tests:
+          - not_null
+      - name: game_id
+        data_tests:
+          - not_null
+      - name: game_date
+        data_tests:
+          - not_null
+      - name: game_result
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['W', 'L']
+
+  - name: stg_nba__schedule_games
+    description: One row per scheduled game in the NBA schedule snapshot.
+    columns:
+      - name: game_id
+        data_tests:
+          - unique
+          - not_null
+      - name: season_year
+        data_tests:
+          - not_null
+      - name: league_id
+        data_tests:
+          - not_null
+      - name: game_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3]
