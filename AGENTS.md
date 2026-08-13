@@ -2,7 +2,7 @@
 
 Maintain a persistent work log at:
 
-logs/agent_log.md
+agent_log.md
 
 Create the file and directory if they do not exist.
 
