@@ -405,3 +405,85 @@ The implementation is scoped to `flake.nix`, `pyproject.toml`, `uv.lock`, `READM
 
 ### Next
 Implement the locked workflow, generate the lockfile, and validate it from a clean environment.
+
+## 2026-08-15 21:26 — Phase 2 archive inventory
+
+### Objective
+Review the archive material requested by the user and identify the source most relevant to drafting Phase 2.
+
+### Observations
+The new `archive/` directory contains `nba-form.zip` and `data.zip`. `nba-form.zip` holds exploratory and historical NBA scripts and notebooks. `data.zip` is the more direct ingestion prototype: it contains `1_games.py`, `2_data.py`, `3_schedule.py`, shell orchestration, requirements, sample outputs, and SQL experiments. The filenames align with Phase 2's team games, player games, and schedule sources.
+
+### Decision
+Use both archives as evidence, prioritising the executable ingestion scripts in `data.zip` and consulting the older `nba-form.zip` scripts for source endpoint and retry/history context. Inspect archive contents without extracting them into the repository.
+
+### Actions
+Listed both zip archives, reviewed the existing Phase 2 plan text, and checked the working tree. The interrupted Phase 1 command produced an untracked `uv.lock`; all partial Phase 1 changes and unrelated files are being preserved while this new request takes precedence.
+
+### Result
+Identified the archived ingestion prototype and its three relevant source workflows. No archive contents or project ingestion files were modified.
+
+### Next
+Read the relevant archived scripts and sample schemas, then draft a concrete Phase 2 plan grounded in their behavior and failure modes.
+
+## 2026-08-15 21:29 — Archived ingestion and data inspection
+
+### Objective
+Understand how the archived workflows acquired and persisted the three Phase 2 datasets, and confirm their relationship to the current raw files.
+
+### Observations
+`data/1_games.py` calls `LeagueGameFinder` for season `2024-25`, writes `games_2425.csv`, then appends every row directly to PostgreSQL. `data/2_data.py` makes one bulk `PlayerGameLogs` request for the regular season from 2024-10-22, writes `data_2425.csv`, then appends it to PostgreSQL. `data/3_schedule.py` downloads the NBA CDN's current schedule, writes a date-stamped JSON snapshot, then truncates and replaces a PostgreSQL raw table. The scripts mix acquisition with database loading, use hard-coded season/date/path values, and have no HTTP timeout, status validation, retries, atomic writes, duplicate protection, run manifest, or explicit partial-failure recovery. Older scripts show a slower per-team/per-player approach with two-second throttling and experiments with incremental dates, but also hard-coded credentials, paths, and warehouse coupling.
+
+The archived CSVs contain 4,254 team-game rows and 26,306 player-game rows. SHA-256 comparisons prove that the three current `data/raw/` files are byte-identical copies of `data.zip`'s `games_2425.csv`, `data_2425.csv`, and 2025-04-24 schedule snapshot. The existing staging models therefore already document and test the archived outputs' downstream shape.
+
+### Decision
+Draft Phase 2 around file-based raw snapshots, not direct DuckDB writes. Use season-scoped full refreshes initially because the source volumes are small and this gives simpler idempotency and backfills. Keep acquisition separate from Phase 3 loading and dbt transformations. Require atomic file replacement, bounded retries, explicit request parameters, metadata/checksums, and validation before publishing a snapshot.
+
+### Actions
+Read the relevant Python and shell files directly from both zip archives, inspected the archived CSV headers and row counts, and compared all three archived deliverables with the current raw files by SHA-256.
+
+### Result
+The archive provides a useful endpoint prototype and exact baseline fixtures, but not production-ready ingestion. Its strongest reusable choices are the bulk NBA API endpoints and native CSV/JSON preservation; its database writes and operational behavior should not be carried forward.
+
+### Next
+Turn these findings into a Phase 2 draft with scope, interfaces, operational rules, failure semantics, tests, and explicit success criteria.
+
+## 2026-08-15 21:31 — Phase 2 architecture draft
+
+### Objective
+Produce a concrete draft of Phase 2 based on the project plan and archived implementation evidence.
+
+### Observations
+The project needs three independently runnable ingestion jobs with a shared operational layer. Team and player endpoints support season-based backfills, while the CDN schedule endpoint exposes a mutable current snapshot and cannot truthfully provide arbitrary historical as-of retrieval. API response schemas and availability are external failure boundaries, so publication must occur only after structural validation.
+
+### Decision
+Propose `ingestion/team_games.py`, `ingestion/player_games.py`, and `ingestion/schedule.py`, backed by small shared helpers for retries, atomic writes, and manifests. Each command will acquire source-shaped data only. Full-season files will be canonical and replaceable atomically; schedule files will be immutable date-stamped snapshots. A manifest will capture parameters, source URL/endpoint, retrieval time, row count where applicable, checksum, and status.
+
+### Actions
+Defined the proposed command interface, persistence policy, error behavior, validation layers, staged implementation order, and acceptance criteria. No ingestion code or project-plan text was changed.
+
+### Result
+A Phase 2 draft is ready for user review. It directly addresses the archived scripts' duplication, partial-write, silent HTTP failure, and rerun problems while retaining the current raw-file contract.
+
+### Next
+Present the draft and await approval or requested revisions before implementing Phase 2.
+
+## 2026-08-15 21:22 — Lockfile tracking inspection
+
+### Objective
+Determine whether the generated `uv.lock` belongs in version control.
+
+### Observations
+`pyproject.toml` declares an application-style, non-packaged uv environment with a pinned `dbt-duckdb==1.11.0` dependency. `uv.lock` exists, is not ignored, and Git currently reports it as untracked.
+
+### Decision
+Treat `uv.lock` as a required committed project file because it captures the full transitive dependency graph needed for reproducible `uv sync --frozen` installs.
+
+### Actions
+Inspected Git status, ignore rules, `pyproject.toml`, and the generated lockfile.
+
+### Result
+Confirmed that `uv.lock` should be committed alongside `pyproject.toml`; no Git commit was created.
+
+### Next
+Stage `uv.lock` with the other dependency-environment changes and commit them together after validation.
