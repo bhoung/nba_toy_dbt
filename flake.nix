@@ -25,8 +25,7 @@
           default = pkgs.mkShell {
             packages = with pkgs; [
               python313
-              python313Packages.pip
-              python313Packages.virtualenv
+              uv
 
               duckdb
 
@@ -36,22 +35,13 @@
 
             shellHook = ''
               export NBA_DB_PATH="$PWD/data/nba.duckdb"
-              export VENV_DIR="$PWD/.venv"
+              export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
 
               mkdir -p "$PWD/data"
 
-              if [ ! -d "$VENV_DIR" ]; then
-                echo "Creating Python environment..."
-                python -m venv "$VENV_DIR"
-              fi
-
-              source "$VENV_DIR/bin/activate"
-
-              if ! python -c "import dbt.adapters.duckdb" 2>/dev/null; then
-                echo "Installing dbt-duckdb..."
-                pip install --upgrade pip
-                pip install dbt-duckdb
-              fi
+              nix_python="$(command -v python)"
+              uv sync --frozen --python "$nix_python"
+              source "$UV_PROJECT_ENVIRONMENT/bin/activate"
 
               echo ""
               echo "NBA development environment"

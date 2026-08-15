@@ -71,6 +71,24 @@ dbt --version
 duckdb --version
 ```
 
+The first activation creates `.venv` from the committed `uv.lock`. Later
+activations reconcile the environment to that same lock. They do not resolve
+new package versions.
+
+When intentionally changing Python dependencies, edit `pyproject.toml` and
+regenerate the lock inside the Nix environment:
+
+```bash
+nix develop --command uv lock
+```
+
+Commit `pyproject.toml` and `uv.lock` together. To reproduce the environment
+without direnv, run:
+
+```bash
+nix develop --command uv sync --frozen
+```
+
 
 ```bash
 mkdir -p models/{staging,intermediate,marts} ingestion seeds snapshots data

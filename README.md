@@ -35,9 +35,20 @@ Orchestration: GitHub Actions
 
 ## Running locally
 
+```bash
 direnv allow
-
 dbt build --profiles-dir .
+```
+
+Python dependencies are declared in `pyproject.toml` and fully pinned in
+`uv.lock`. Entering the Nix shell runs a frozen uv sync, so activation cannot
+silently change locked package versions.
+
+To intentionally update the lock after changing `pyproject.toml`:
+
+```bash
+nix develop --command uv lock
+```
 
 ## Project structure
 

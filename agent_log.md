@@ -325,3 +325,83 @@ Validation completed successfully: PASS=25, WARN=0, ERROR=0, SKIP=0 (3 models an
 
 ### Next
 No further implementation is required for the requested simplification.
+
+## 2026-08-15 21:10 — Phase 1 repository inspection
+
+### Objective
+Assess whether Phase 1 currently provides a reproducible Python and dbt development environment.
+
+### Observations
+The Nix input is pinned by `flake.lock`, and `flake.nix` supplies Python 3.13, pip, virtualenv, the DuckDB CLI, Git, and GitHub CLI. However, the shell hook creates `.venv` imperatively and runs unconstrained `pip install dbt-duckdb` only when the dbt adapter cannot already be imported. There is no Python dependency declaration or lockfile in the repository. The existing ignored `.venv` contains `dbt-duckdb==1.11.0`, `dbt-core==1.12.0`, `duckdb==1.5.5`, and many transitive packages, but those versions are local state rather than project inputs.
+
+### Decision
+Treat Phase 1 as not yet reproducible. Continue with read-only validation of the flake and shell behavior before recommending a dependency-management design; do not modify the environment implementation without an explicit request to fix it.
+
+### Actions
+Inspected `project_plan.md`, `README.md`, `flake.nix`, `flake.lock`, `.envrc`, `.gitignore`, `nix-direnv-setup.md`, tracked files, local environment versions, and repository status.
+
+### Result
+Confirmed the primary defect: a clean clone resolves Python packages from the current PyPI state, while an existing clone silently retains whatever compatible dbt environment it previously installed. Therefore two developers can receive different Python package sets from the same commit.
+
+### Next
+Evaluate the flake outputs and clean-shell behavior, then report findings and a concrete remediation recommendation.
+
+## 2026-08-15 21:12 — Phase 1 environment validation
+
+### Objective
+Validate the Nix flake and determine which tool versions come from pinned inputs versus persistent local state.
+
+### Observations
+`nix flake show` and `nix flake check --no-build` succeeded for the local `aarch64-darwin` shell; the declared `x86_64-linux` shell was not evaluated on this host. `nix develop` selected pinned Nix packages for Python 3.13.14 and DuckDB CLI 1.5.4, but selected Python, pip, and dbt executables from the ignored repository `.venv`. That venv currently provides dbt-core 1.12.0 and dbt-duckdb 1.11.0. dbt itself reported that a newer core release is available, illustrating that the installed version is a snapshot of when this particular venv was populated rather than a result determined by the repository. The first sandboxed Nix evaluation failed because Nix could not write its user fetcher cache; the approved retry succeeded.
+
+### Decision
+Rate Phase 1's Nix toolchain pinning as sound but its Python package reproducibility as failing the stated clean-clone criterion. Recommend declaring and committing Python requirements plus a cross-platform lock, and making environment activation perform a frozen sync rather than conditional unconstrained installation.
+
+### Actions
+Inspected venv metadata and executable origins. Ran `nix flake show`, `nix flake check --no-build`, and a `nix develop` command that resolved executable paths, versions, Python prefix, and the dbt-duckdb import.
+
+### Result
+The development shell works on the current machine, but the same commit does not determine the Python dependency graph. Validation also exposed two secondary gaps: stale `.venv` state is never reconciled after dependency or Python changes, and the Linux output is declared but not actually verified by the local flake check.
+
+### Next
+Report the audit findings and offer to implement a locked Python workflow, preferably `uv.lock` with frozen synchronization or an entirely Nix-managed Python environment.
+
+## 2026-08-15 21:13 — Phase 1 audit completion
+
+### Objective
+Complete the requested review of Phase 1 with an evidence-based reproducibility assessment.
+
+### Observations
+The required Nix deliverables exist and the current Darwin shell evaluates and activates successfully. The Python/dbt layer remains mutable, network-dependent on first activation, and dependent on ignored local state thereafter.
+
+### Decision
+Conclude that Phase 1 should remain “mostly complete” rather than complete until Python dependencies are locked and clean-clone behavior is exercised in CI.
+
+### Actions
+Consolidated the repository inspection and validation evidence into prioritized findings and a remediation path. No environment configuration was changed.
+
+### Result
+Audit complete. `agent_log.md` is the only file intentionally changed during this task.
+
+### Next
+If authorized, implement the selected dependency-locking approach and validate it from a newly created environment on both supported systems via local testing and CI.
+
+## 2026-08-15 21:16 — Locked Python environment design
+
+### Objective
+Design the requested correction for Phase 1 without disturbing unrelated repository work.
+
+### Observations
+The current known-working adapter is `dbt-duckdb==1.11.0` on Python 3.13. The repository already ignores `.venv`, so uv can manage the same conventional location. Nix remains the appropriate owner of the interpreter and system CLI tools, while uv can own the complete locked Python dependency graph.
+
+### Decision
+Add uv to the pinned Nix development shell, declare Python 3.13 and `dbt-duckdb==1.11.0` in `pyproject.toml`, commit a universal `uv.lock`, and run `uv sync --frozen` during shell activation. Remove pip and virtualenv from the shell because uv replaces both. Document explicit lock-update and frozen-install commands.
+
+### Actions
+Reviewed current working-tree changes, the dbt profile, and project configuration. Queried Nix for uv availability; the command completed without returning a useful version string, so availability will be proven by evaluating and entering the modified pinned flake.
+
+### Result
+The implementation is scoped to `flake.nix`, `pyproject.toml`, `uv.lock`, `README.md`, `nix-direnv-setup.md`, and this work log. The user's untracked `project_plan.md` will remain untouched.
+
+### Next
+Implement the locked workflow, generate the lockfile, and validate it from a clean environment.
